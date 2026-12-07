@@ -1,10 +1,103 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.1.4](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.1.4-beta.1)**
-· [Downloads](README.md#download-beta-014)
+Current release: **[Beta 0.2.0](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.0-beta.1)**
+· [Downloads](README.md#download-beta-020)
 
 Earlier beta releases have been removed from the Releases page so that only the
 current, corrected build is downloadable. Their contents are recorded here.
+
+---
+
+## Beta 0.2.0 — 7 December 2026
+
+### Many more methods
+
+OpenStats Studio now offers **531 analysis methods across 32 families**, up from
+145 in Beta 0.1.4. New and expanded areas include Bayesian analysis, clinical
+and biomedical statistics, forecasting and volatility, financial statistics,
+survey and missing-data methods, machine learning, quality and reliability, and
+graph and network analysis.
+
+Every method is run automatically on sample data against each build, at desktop
+and tablet sizes. That is an engineering check that the method runs and its
+output is laid out properly. It is not independent statistical validation, so
+please review important results yourself (see the [beta notice](README.md#beta-notice)).
+
+### Results you can screenshot
+
+- **Every table says what it is.** Above each table there is now a title, then a
+  line naming the test, the outcome and when it was run, for example
+  *Linear regression (OLS): wage · 7 Dec 2026, 06:54*. A table copied or
+  screenshotted on its own still tells the reader which analysis it came from.
+- **Notes describe their own table.** Each note now explains only what is in the
+  table above it: the scale, the kind of standard error, the confidence level,
+  and the null hypothesis where one is tested. The run date is no longer in the
+  note. Every table of every method was reviewed for this.
+- **A calmer Results list.** The selected run is marked quietly, and the list
+  can be collapsed so the results take the full width.
+- **Table presentation you can edit.** The Table presentation panel was rebuilt:
+  formatting is set per table, and every option in the panel takes effect.
+
+### Output options do what they say
+
+Options ticked in Setup now reach the results. For every method, each optional
+table, plot and statistic was switched on and checked in the running app
+(1,827 options in all).
+
+For linear regression, the Q-Q, scale-location and leverage plots now appear
+when they are ticked in Setup rather than always. Runs saved in earlier versions
+keep the outputs they were saved with.
+
+### Corrections to reported numbers
+
+**If you used any of these in an earlier beta, please re-run that analysis.**
+
+1. **Calibration analysis.** The calibration slope p-value now tests whether
+   the slope equals 1 (ideal calibration) instead of whether it equals 0.
+2. **Clinical study design.** Standard errors for risk ratios, odds ratios and
+   incidence rate ratios are reported on the ratio scale (delta method).
+   Confidence intervals and tests are still computed on the log scale.
+3. **Multiple linear regression.** AIC, BIC and HQIC are reported as whole-model
+   totals rather than per-observation averages, matching model comparisons
+   elsewhere in the app and other statistical software.
+4. **Power for independent and paired t tests.** One-sided calculations for a
+   decrease now accept negative effect sizes and use the exact lower tail of
+   the noncentral t distribution.
+5. **ARIMA and ARFIMA diagnostics.** Ljung-Box tests subtract the number of
+   estimated ARMA (and fractional differencing) parameters from the degrees of
+   freedom, and are reported as unavailable when the chosen lag is too small.
+6. **Automatic forecasting.** Exponential smoothing AIC and BIC use the full
+   Gaussian log-likelihood, so they can be compared with undifferenced ARIMA
+   models.
+7. **Bayesian binomial test.** The Beta prior mean is computed from its exact
+   formula rather than from simulated draws.
+8. **Bayesian survival model.** Hazard-ratio credible intervals and their column
+   headings follow the credible mass you choose (for example 5% and 95% at 90%)
+   instead of always showing 2.5% and 97.5%.
+9. **Topic model diagnostics.** The restart-stability table reports each run's
+   largest shift in topic prevalence after the topics are matched, rather than
+   a constant.
+10. **Distribution goodness of fit.** Parametric-bootstrap tables report the
+    single upper-tail critical value that matches the one-sided p-value.
+11. **Nonlinear, joint and multivariate longitudinal models.** Log-scale
+    variance, scale and hazard parameters no longer show Wald z statistics and
+    p-values, which depended on the units of measurement. Estimates, standard
+    errors and confidence intervals are unchanged.
+
+### Also in this release
+
+- The Findings Builder, exports (Word, PDF, HTML, Markdown) and the app's
+  screens were brought to one consistent layout.
+- Internal codes and row identifiers no longer appear in table titles or rows.
+- Checks that were not actually tested are no longer shown as passing.
+
+### Known limits
+
+- The builds are not code-signed. See [Install](README.md#install) for the one
+  extra step each system needs.
+- Interface text added in this release is in English only for now.
+- There is no automatic update. Install the new version over the old one; your
+  projects are kept.
 
 ---
 
