@@ -8,13 +8,13 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.1
+## Download Beta 0.2.2
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg)** · 324.4 MiB |
-| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe)** · 194.2 MiB |
-| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-Windows-ARM64-setup.exe)** · 193.3 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg)** · 324.2 MiB |
+| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe)** · 194.1 MiB |
+| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-Windows-ARM64-setup.exe)** · 193.3 MiB |
 
 New here? Read **[what OpenStats Studio does](#what-openstats-studio-does)**, then follow the
 **[install steps](#install)**. Windows and macOS both ask you to approve the app the first time
@@ -27,7 +27,7 @@ Not sure which Windows build? **Settings → System → About → System type.**
      URL 404s while every release here is a prerelease. Update the tag in
      these three links when publishing a new beta. -->
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)
+[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -239,9 +239,34 @@ review important specifications and results yourself.
 
 ---
 
-## What's new in Beta 0.2.1
+## What's new in Beta 0.2.2
 
 Released 8 December 2026. This section lists what changed since Beta 0.2.0; the section above describes the whole program.
+
+### Windows fix (Beta 0.2.2)
+
+Beta 0.2.2 replaces Beta 0.2.1, which was published a few hours earlier on the
+same day.
+
+- **Windows: data could not be loaded.** On Windows, Beta 0.2.1 and Beta 0.2.0
+  showed a "Preserved chart recovery" notice with an error message every time
+  the app started, and importing a file or loading the sample dataset did
+  nothing. A small record the app writes at startup could not be saved on
+  Windows. Beta 0.2.2 fixes this. No data was lost, because none could be
+  loaded. If you installed 0.2.0 or 0.2.1 on Windows, install 0.2.2 over it.
+- **Mac:** not affected by that fault. The Mac build changes only in its
+  version number and in the wording below.
+- **Plainer notice.** If that startup record ever cannot be saved, the app now
+  says so in one plain sentence, with the technical detail under **Details**.
+
+Checked before release: the ARM64 installer was installed over Beta 0.2.1 on
+Windows 11 on ARM. The app started without the notice, the sample dataset
+loaded, an analysis ran, a chart drew, and it started cleanly again after a
+restart. The x64 installer passed the same automated tests of that startup
+record on a Windows x64 build machine; it was not installed by hand.
+
+Everything below was first published in Beta 0.2.1 and is listed in full,
+because 0.2.1 was available for only a few hours.
 
 ### Map Studio (new)
 
@@ -362,6 +387,7 @@ Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.1** | Published a few hours before 0.2.2 with the same features; replaced because its Windows build could not load data |
 | **0.2.0** | 531 analysis methods across 32 families (up from 145); every table titled and described so it can be copied on its own; output options ticked in Setup reach the results for every method; eleven corrections to reported numbers (see the version history before reusing 0.1.x output) |
 | **0.1.4** | Qualitative and mixed-methods research workspace; methodology transparency (method cards, citations, study record); reworked method setup; one column can no longer fill two roles in one analysis |
 | **0.1.3** | Findings Builder; all 145 procedures verified against independent references (published critical-value tables, textbook examples, SciPy/statsmodels/scikit-learn/linearmodels/arch), correcting Grubbs, ADF/KPSS, ARIMA drift, sphericity, Mardia and more; mistyped options refused rather than silently ignored |
@@ -385,8 +411,8 @@ two minutes. You do not need Python, R or an administrator account.
 **1. Pick the right installer.** Open **Settings → System → About** and read
 **System type**:
 
-- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe`
-- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.1-Windows-ARM64-setup.exe`
+- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe`
+- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.2-Windows-ARM64-setup.exe`
 
 **2. Keep the download if your browser warns about it.**
 
@@ -432,7 +458,7 @@ little longer while the analysis engine loads.
 
 ### Mac (Apple Silicon: M1 or later, macOS 14 or later)
 
-**1. Download** `OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+**1. Download** `OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
 GitHub, choose **Allow**.
 
 **2. Open the downloaded file** and drag **OpenStats Studio** onto the
@@ -482,20 +508,20 @@ Intel Macs and macOS 13 or earlier are not supported in this beta.
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)). If the value you get is different,
 delete the file and download it again.
 
 - **Windows**, in Command Prompt (replace the file name if you downloaded the
   ARM64 installer):
 
   ```bat
-  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe" SHA256
+  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe" SHA256
   ```
 
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing
@@ -503,6 +529,10 @@ delete the file and download it again.
 - **Update:** install the new version over the old one. Saved projects stay
   where you saved them. On Windows you will see the same warnings again; on a
   Mac you approve the new version once more in **Privacy & Security**.
+- **Updating on Windows:** the installer says an older version is installed
+  and offers **Uninstall before installing**. Keep that choice and click
+  **Next**, then **Uninstall**. Leave **Delete the application data**
+  unticked, click **Close** when it finishes, and carry on with **Next**.
 - **Remove on Windows:** **Settings → Apps → Installed apps → OpenStats Studio
   → Uninstall**.
 - **Remove on Mac:** drag OpenStats Studio from Applications to the Bin.

@@ -1,16 +1,41 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.1](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)**
-· [Downloads](README.md#download-beta-021)
+Current release: **[Beta 0.2.2](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)**
+· [Downloads](README.md#download-beta-022)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0 is still listed there; use Beta 0.2.1 unless you need to
-reproduce earlier output.
+recorded here. Beta 0.2.0 and Beta 0.2.1 are still listed there; use Beta 0.2.2 unless
+you need to reproduce earlier output.
 
 ---
 
-## Beta 0.2.1 — 8 December 2026
+## Beta 0.2.2 — 8 December 2026
+
+### Windows fix (Beta 0.2.2)
+
+Beta 0.2.2 replaces Beta 0.2.1, which was published a few hours earlier on the
+same day.
+
+- **Windows: data could not be loaded.** On Windows, Beta 0.2.1 and Beta 0.2.0
+  showed a "Preserved chart recovery" notice with an error message every time
+  the app started, and importing a file or loading the sample dataset did
+  nothing. A small record the app writes at startup could not be saved on
+  Windows. Beta 0.2.2 fixes this. No data was lost, because none could be
+  loaded. If you installed 0.2.0 or 0.2.1 on Windows, install 0.2.2 over it.
+- **Mac:** not affected by that fault. The Mac build changes only in its
+  version number and in the wording below.
+- **Plainer notice.** If that startup record ever cannot be saved, the app now
+  says so in one plain sentence, with the technical detail under **Details**.
+
+Checked before release: the ARM64 installer was installed over Beta 0.2.1 on
+Windows 11 on ARM. The app started without the notice, the sample dataset
+loaded, an analysis ran, a chart drew, and it started cleanly again after a
+restart. The x64 installer passed the same automated tests of that startup
+record on a Windows x64 build machine; it was not installed by hand.
+
+Everything below was first published in Beta 0.2.1 and is listed in full,
+because 0.2.1 was available for only a few hours.
 
 ### Map Studio (new)
 
@@ -124,6 +149,14 @@ drag handles.
   projects are kept.
 - Automated checks that each method runs are engineering checks, not
   independent statistical validation (see the [beta notice](README.md#beta-notice)).
+
+---
+
+## Beta 0.2.1 — 8 December 2026
+
+Published a few hours before Beta 0.2.2 with the same features. It was replaced because its Windows build showed a
+"Preserved chart recovery" notice at every start (see the Windows fix under Beta 0.2.2). The Mac build of 0.2.1
+differs from 0.2.2 only in the version number and the wording of that notice.
 
 ---
 
