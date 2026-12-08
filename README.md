@@ -398,6 +398,12 @@ two minutes. You do not need Python, R or an administrator account.
   **Downloads** (Ctrl + J) and choose **Keep dangerous file**.
 - **Firefox** normally saves the file without a warning.
 
+Until you choose **Keep**, Edge and Chrome leave the file in your Downloads
+folder under a name like `Unconfirmed 123456.crdownload`, and it cannot be
+opened. That file is the complete download waiting for your decision. Do not
+rename it: go back to the browser, open **Downloads** (Ctrl + J) and choose
+**Keep** as above. The file then gets its proper name ending in `-setup.exe`.
+
 **3. Run the installer and approve the Windows warning.** Double-click the
 downloaded file. Windows shows a blue box titled **"Windows protected your
 PC"**, with the publisher listed as "Unknown publisher".
