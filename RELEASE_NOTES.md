@@ -1,10 +1,129 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.0](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.0-beta.1)**
-· [Downloads](README.md#download-beta-020)
+Current release: **[Beta 0.2.1](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)**
+· [Downloads](README.md#download-beta-021)
+· [What the program does](README.md#what-openstats-studio-does)
 
-Earlier beta releases have been removed from the Releases page so that only the
-current, corrected build is downloadable. Their contents are recorded here.
+Beta 0.1.x releases have been removed from the Releases page. Their contents are
+recorded here. Beta 0.2.0 is still listed there; use Beta 0.2.1 unless you need to
+reproduce earlier output.
+
+---
+
+## Beta 0.2.1 — 8 December 2026
+
+### Map Studio (new)
+
+Maps now have their own studio, under **Map Studio** in the navigation. Pick a
+column with country names or codes, US states or counties, other regions, or
+latitude and longitude, and the map appears; unmatched names are listed for
+review with suggested matches. Three sample maps open offline.
+
+- Boundaries and Natural Earth basemaps are bundled, so maps work offline.
+  Online basemaps are optional and load only after you approve them.
+- Layer types include choropleth with several classification methods,
+  bivariate choropleth, proportional symbols, dot density, clusters, heat
+  maps, hexagon bins, flow lines, 3D extrusion, cartograms, small multiples
+  and a time slider.
+- Equal-area and other projections (Equal Earth, Robinson, Winkel Tripel,
+  Albers and more) as well as a 3D globe.
+- Legend, scale bar, north arrow, locator inset, labels and callouts; box and
+  lasso selection linked to your data rows; measuring and drawing tools.
+- Import GeoJSON, TopoJSON, zipped Shapefiles, KML and GPX. Export PNG (up to
+  4x), SVG, PDF and GeoJSON with the joined data, or send the map to Findings.
+- Local Moran, hot-spot and geographically weighted regression results have
+  an **Open in Map Studio** button in Results.
+- Maps saved in Chart Studio can be upgraded to Map Studio; the original
+  chart is kept.
+
+### Chart Studio
+
+- **Work on the chart itself.** Click any element to select it; the inspector
+  shows only that element's settings. Drag axis ends to change the range, with
+  alignment guides while you move things.
+- **More layers and layouts.** Reference bands, rug marks, marginal
+  distributions, error bars and zoom insets; small multiples and a second y
+  axis on any suitable chart; reversed and broken axes, date ticks and number
+  formats; gradients, opacity, marker shapes, bar width and drag-to-reorder
+  categories.
+- **Themes.** Curated themes, a palette editor that previews colour-vision
+  deficiencies, saved themes, a project default theme and **Apply theme to
+  all**. Copy the style of one element or chart and paste it onto another.
+- **Gallery.** Previews draw with your own variables, with a row of chart
+  types suggested for them.
+- **Finish.** Size presets for journal columns, a full page and a 16:9 slide;
+  copy as SVG or PNG; named version snapshots; a keyboard shortcuts panel.
+
+### Resize figures and panes
+
+Plots and diagrams in Results, charts and images in the Findings Builder, and
+the canvases of Chart Studio, Graph Studio and Map Studio can be resized by
+dragging an edge or corner. The figure is redrawn at the new size, so text
+stays the same size. A readout shows the size, and it snaps to common journal
+column widths. The size is saved with the project, and Findings exports use
+the width you set. Side panes in Results and the Data Manager have the same
+drag handles.
+
+### A calmer top bar
+
+- One **Project** menu replaces the separate Save project, Open project and
+  Export data buttons. It holds Save project, Save project as, Open project,
+  Export data and New project. A dot beside **Project** shows unsaved changes.
+- The navigation and side lists no longer hide themselves when you open
+  something. A **Full width** switch hides them when you want the room, and
+  the choice is remembered.
+- Every successful run now opens Results with the new run selected. If a run
+  finishes while you are working elsewhere, a notice offers to open it instead
+  of moving you.
+
+### Changes to defaults and reported numbers
+
+**Please check these if you reuse output from Beta 0.2.0.**
+
+1. **Findings exports use A4 by default.** Word, PDF and HTML exports from the
+   Findings Builder now default to A4 instead of US Letter, and wide tables
+   and figures are fitted to the A4 text width. US Letter is still available
+   in the export dialog. A report you exported before keeps its last page
+   size, so check the setting before re-exporting.
+2. **Plain table titles for ten methods.** Tables that carried an internal code
+   or a vague title now have a plain title, for example *State-space
+   forecasts*, *Transition probabilities* and *Reliability life-data fit*. The
+   methods are synthetic control, latent transition models, the ML
+   evaluation suite, nonlinear mixed-effects growth, equivalence and
+   sequential power, the Monte Carlo experiment workspace, reliability
+   life-data analysis, spatial point-pattern analysis, state-space models and
+   multivariate conditional volatility. Only titles change, not numbers.
+   Re-run the analysis to get the new titles in an export.
+3. **Repeated identical runs count once in the multiplicity adjustment.** In
+   the Study overview's recorded headline tests, running exactly the same
+   analysis again no longer adds a new test, so Holm and Benjamini-Hochberg
+   adjusted p-values can be smaller than in 0.2.0 if you had repeated runs. A
+   note says how many identical re-runs were not counted. Any change to the
+   options, data, filter, covariates or weights still counts as a new test.
+
+### Fixes from a button-by-button review of the app
+
+- p-values in follow-up suggestions read *p < 0.001* instead of *p = 0.000*.
+- Joining datasets on key columns of incompatible types gives a clear error.
+- Errors for damaged files name your file rather than a temporary path.
+- Recode rules are built in a form; there is no JSON to edit.
+- Comparing frequentist models offers only the tests that apply to them.
+- In Findings exports, uploaded images keep their title and alt text, and an
+  unresolved cross-reference prints as a plain note.
+- A Graph Studio run that finishes after you leave the screen still reaches
+  Results.
+
+### Known limits
+
+- The builds are not code-signed; see [Install](README.md#install).
+- Text added in this release, including Map Studio and Chart Studio, is in
+  English only for now.
+- Fetching a FRED series from the import screen fails in this beta. World Bank
+  series download normally.
+- There is no automatic update. Install the new version over the old one; your
+  projects are kept.
+- Automated checks that each method runs are engineering checks, not
+  independent statistical validation (see the [beta notice](README.md#beta-notice)).
 
 ---
 

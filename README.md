@@ -8,16 +8,17 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.0
+## Download Beta 0.2.1
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.0-beta.1/OpenStats-Studio-Beta-0.2.0-macOS-Apple-Silicon.dmg)** · 320.2 MiB |
-| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.0-beta.1/OpenStats-Studio-Beta-0.2.0-Windows-x64-setup.exe)** · 190.1 MiB |
-| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.0-beta.1/OpenStats-Studio-Beta-0.2.0-Windows-ARM64-setup.exe)** · 189.2 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg)** · 324.4 MiB |
+| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe)** · 194.2 MiB |
+| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.1-beta.1/OpenStats-Studio-Beta-0.2.1-Windows-ARM64-setup.exe)** · 193.3 MiB |
 
-New here? Follow the two-minute **[install steps](#install)**: both systems show
-a warning the first time because the beta is not code-signed.
+New here? Read **[what OpenStats Studio does](#what-openstats-studio-does)**, then follow the
+**[install steps](#install)**. Windows and macOS both ask you to approve the app the first time
+because the beta is not code-signed; the steps show exactly what to click.
 
 Not sure which Windows build? **Settings → System → About → System type.**
 
@@ -26,7 +27,7 @@ Not sure which Windows build? **Settings → System → About → System type.**
      URL 404s while every release here is a prerelease. Update the tag in
      these three links when publishing a new beta. -->
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.0-beta.1)
+[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -34,96 +35,326 @@ Not sure which Windows build? **Settings → System → About → System type.**
 
 ---
 
-## What's in Beta 0.2.0
+## What OpenStats Studio does
 
-### Many more methods
+OpenStats Studio is a desktop statistics application for researchers, students,
+analysts and educators. You bring in a dataset, prepare it, run an analysis,
+read structured results, make figures and maps, and write up what you found,
+all in one project on your own computer. It runs on Mac and Windows.
 
-OpenStats Studio now offers **531 analysis methods across 32 families**, up from
-145 in Beta 0.1.4. New and expanded areas include Bayesian analysis, clinical
-and biomedical statistics, forecasting and volatility, financial statistics,
-survey and missing-data methods, machine learning, quality and reliability, and
-graph and network analysis.
+There is no account to create, and you do not need Python, R or an internet
+connection to run analyses.
 
-Every method is run automatically on sample data against each build, at desktop
-and tablet sizes. That is an engineering check that the method runs and its
-output is laid out properly. It is not independent statistical validation, so
-please review important results yourself (see the [beta notice](README.md#beta-notice)).
+### The workflow in one project
 
-### Results you can screenshot
+1. **Bring data in and prepare it**: import, check variables, clean and
+   transform.
+2. **Choose and set up a method**: assign variables to roles and set options.
+3. **Read the results**: every successful run opens Results.
+4. **Make figures** in Chart Studio, Map Studio and Graph Studio.
+5. **Assemble findings** in the Findings Builder.
+6. **Export and save** results, figures, reports, data and the whole project.
 
-- **Every table says what it is.** Above each table there is now a title, then a
-  line naming the test, the outcome and when it was run, for example
-  *Linear regression (OLS): wage · 7 Dec 2026, 06:54*. A table copied or
-  screenshotted on its own still tells the reader which analysis it came from.
-- **Notes describe their own table.** Each note now explains only what is in the
-  table above it: the scale, the kind of standard error, the confidence level,
-  and the null hypothesis where one is tested. The run date is no longer in the
-  note. Every table of every method was reviewed for this.
-- **A calmer Results list.** The selected run is marked quietly, and the list
-  can be collapsed so the results take the full width.
-- **Table presentation you can edit.** The Table presentation panel was rebuilt:
-  formatting is set per table, and every option in the panel takes effect.
+### Bringing data in
 
-### Output options do what they say
+Import supports CSV and TSV, Excel (.xlsx, .xlsm, .xls, .xlsb), OpenDocument
+spreadsheets (.ods), Parquet, Feather/Arrow, JSON and JSON Lines, SQLite files,
+SPSS (.sav, .zsav, .por), Stata (.dta), SAS (.sas7bdat, .xpt) and EViews
+workfiles (.wf1, .wf2). Seven sample datasets are included to try things out.
 
-Options ticked in Setup now reach the results. For every method, each optional
-table, plot and statistic was switched on and checked in the running app
-(1,827 options in all).
+The Data Manager shows every variable with its type, labels and missing-value
+codes. The Data Editor and Data preparation screens cover the usual cleaning
+and transformation steps: recoding, computing new variables from expressions,
+log, square-root, standardising and winsorising transforms, lags, differences
+and growth rates, dummy variables, duplicate flags and joins between datasets.
+Each step is recorded in the dataset's history. Outlier review lets you flag
+and review unusual values before you analyse.
 
-For linear regression, the Q-Q, scale-location and leverage plots now appear
-when they are ticked in Setup rather than always. Runs saved in earlier versions
-keep the outputs they were saved with.
+### Methods
 
-### Corrections to reported numbers
+OpenStats Studio offers **531 analysis methods in 32 families**, from the
+largest: panel data and causal econometrics; multivariate and scale analysis;
+clinical and biomedical statistics; regression and econometric models; power
+and sample size; quality, DOE and reliability; forecasting and volatility;
+Bayesian analysis; survival analysis; survey and weighted analysis; machine
+learning; nonparametric tests; time series analysis; descriptive and
+exploratory statistics; text and content analysis; mixed and longitudinal
+models; data quality, missingness and outliers; group comparisons; financial
+statistics; exact and small-sample tests; diagnostics and assumption checks;
+correlation and association; mixture and latent class models; post-hoc and
+multiple comparisons; spatial analysis; equivalence and non-inferiority; graph
+and network analysis; classification and prediction; resampling and
+simulation; qualitative comparative and mixed methods; reporting and custom
+tables; and guided analysis, a **Help me choose** guide that recommends
+methods for your design and outcome.
 
-**If you used any of these in an earlier beta, please re-run that analysis.**
+Methods can also be reached by goal: describe, compare groups, correlation
+and association, regression, Bayesian analysis, machine learning, graph and
+network analysis, time series, survival, power and planning, quality and
+diagnostics. Each method has a method card with its assumptions and
+references. A setup screen lists the variable roles and options, and refuses
+a setup that cannot run, with a plain reason.
 
-1. **Calibration analysis.** The calibration slope p-value now tests whether
-   the slope equals 1 (ideal calibration) instead of whether it equals 0.
-2. **Clinical study design.** Standard errors for risk ratios, odds ratios and
-   incidence rate ratios are reported on the ratio scale (delta method).
-   Confidence intervals and tests are still computed on the log scale.
-3. **Multiple linear regression.** AIC, BIC and HQIC are reported as whole-model
-   totals rather than per-observation averages, matching model comparisons
-   elsewhere in the app and other statistical software.
-4. **Power for independent and paired t tests.** One-sided calculations for a
-   decrease now accept negative effect sizes and use the exact lower tail of
-   the noncentral t distribution.
-5. **ARIMA and ARFIMA diagnostics.** Ljung-Box tests subtract the number of
-   estimated ARMA (and fractional differencing) parameters from the degrees of
-   freedom, and are reported as unavailable when the chosen lag is too small.
-6. **Automatic forecasting.** Exponential smoothing AIC and BIC use the full
-   Gaussian log-likelihood, so they can be compared with undifferenced ARIMA
-   models.
-7. **Bayesian binomial test.** The Beta prior mean is computed from its exact
-   formula rather than from simulated draws.
-8. **Bayesian survival model.** Hazard-ratio credible intervals and their column
-   headings follow the credible mass you choose (for example 5% and 95% at 90%)
-   instead of always showing 2.5% and 97.5%.
-9. **Topic model diagnostics.** The restart-stability table reports each run's
-   largest shift in topic prevalence after the topics are matched, rather than
-   a constant.
-10. **Distribution goodness of fit.** Parametric-bootstrap tables report the
-    single upper-tail critical value that matches the one-sided p-value.
-11. **Nonlinear, joint and multivariate longitudinal models.** Log-scale
-    variance, scale and hazard parameters no longer show Wald z statistics and
-    p-values, which depended on the units of measurement. Estimates, standard
-    errors and confidence intervals are unchanged.
+A qualitative and mixed-methods workspace adds a codebook, coding, cases,
+memos, queries, matrices and a qualitative report.
 
-### Also in this release
+### What Results show
 
-- The Findings Builder, exports (Word, PDF, HTML, Markdown) and the app's
-  screens were brought to one consistent layout.
-- Internal codes and row identifiers no longer appear in table titles or rows.
-- Checks that were not actually tested are no longer shown as passing.
+- **Tables that say what they are.** Each table has a title and a line naming
+  the test, the outcome and when it was run, so a copied table still says
+  where it came from. Notes under a table explain its scale, the kind of
+  standard error, the confidence level and the null hypothesis where one is
+  tested.
+- **Diagnostics and plots.** Diagnostic tables carry a plain-language note,
+  and the plots you ticked in Setup appear with the run.
+- **Interpretation and next steps.** A short written reading of the main
+  numbers and suggested follow-up checks.
+- **Working with runs.** Edit the setup and re-run, run by group, pin runs,
+  set table formatting per table, and compare fitted models on the Models
+  screen.
+
+The Study overview lists your recorded headline tests with raw, Holm and
+Benjamini-Hochberg adjusted p-values.
+
+### Chart Studio
+
+Chart Studio makes publication figures from your data or from a result. The
+gallery previews chart types with your own variables and suggests types that
+suit them. Types range from histograms, box, violin and raincloud plots, bar,
+scatter and line charts to heat maps, Sankey diagrams, treemaps, forest plots,
+survival curves with numbers at risk, ROC curves and control charts.
+
+You work on the chart itself: click an element to select it and the inspector
+shows only its settings; drag titles, legends and labels; double-click text to
+edit it; drag the ends of an axis to change its range. Layers add reference
+bands, rug marks, marginal distributions, error bars, significance brackets and
+zoom insets. Charts can be split into small multiples or given a second y axis.
+Axes can be log, square-root, reversed or broken, with date ticks and number
+formats.
+
+Curated themes include journal-style, minimal, presentation, high-contrast
+dark and print grayscale looks. A palette editor shows how colours appear with
+common colour-vision deficiencies. You can save your own themes and
+templates, set a project default theme and apply a theme to every chart.
+Version history keeps named snapshots, and every edit can be undone.
+
+Charts export to PNG, JPG, TIFF, SVG, PDF and EPS, with size presets for
+journal single, 1.5 and double columns, a full page and a 16:9 slide. You can
+also copy a chart as SVG or PNG, export its data as CSV, and send it to
+Findings.
+
+### Map Studio
+
+Map Studio makes maps from your data. Choose a column with place names, codes
+or coordinates and the map appears. It recognises country names and ISO codes,
+US states and county FIPS codes, other first-level regions, latitude and
+longitude pairs and WKT geometry. Names that do not match are listed for
+review, with suggested matches.
+
+- **Boundaries and basemaps work offline.** World countries, first-level
+  regions, US states and counties and Australian states are bundled, with
+  Natural Earth basemaps in light, dark, muted and blank styles.
+- **Layer types:** choropleth (quantile, equal interval, natural breaks,
+  standard deviation, pretty, manual, unclassed, diverging and categorical),
+  bivariate choropleth, proportional and graduated symbols, dot density,
+  clustered points, heat maps, hexagon and grid bins, flow lines, routes, 3D
+  extrusion, Dorling and tile-grid cartograms, small multiples and a time
+  slider.
+- **Projections:** Mercator, a 3D globe, Equal Earth, Natural Earth,
+  Robinson, Winkel Tripel, Albers, Albers USA, Lambert and orthographic.
+- **Map furniture:** title, editable legend with a histogram of the classes,
+  scale bar, north arrow, locator inset, labels and callouts.
+- **Exploring:** hover and pin details, select areas by box or lasso and tag
+  or analyse the matching rows, search for places, measure distances and
+  areas, and draw shapes. Buffer, dissolve, centroid and spatial-join tools
+  are included.
+- **Your own files:** GeoJSON, TopoJSON, zipped Shapefiles, KML, GPX and CSV
+  with coordinates, reprojected to latitude and longitude on import.
+- **From Results:** local Moran clusters, hot spots and geographically
+  weighted regression results open in Map Studio with one button.
+
+Maps export to PNG at up to 4x resolution, SVG, PDF with page-size presets,
+and GeoJSON with the joined data. They can be copied as an image or sent to
+Findings.
+
+### Graph Studio
+
+Graph Studio draws a network from columns that name the source and target of
+each link, with optional weights. Choose a layout (spring, Kamada-Kawai,
+circular, shell, spectral or multipartite), detect communities (Louvain,
+greedy modularity or label propagation), colour nodes by community, and size
+them by degree, strength, betweenness or PageRank. Graphs export as PNG or SVG,
+node and edge tables export as CSV, and graphs can be sent to Findings.
+
+### Findings Builder
+
+The Findings Builder is a structured notebook inside your project, built from
+the results you actually ran, so the write-up does not start from scratch.
+
+- **Send results straight in.** From Results, Chart Studio, Map Studio or
+  Graph Studio, send a table, chart, map, graph or interpretation to Findings,
+  or import a whole session's outputs at once.
+- **Write around your evidence.** Add headings, key-finding callouts, info and
+  warning boxes, equations and free text. Each block can carry a caption,
+  comment, limitations and follow-up note.
+- **Provenance is recorded.** Each block stores the run, method, dataset,
+  variables and time it came from. When you re-run an analysis, the block
+  shows that an update is available and you choose whether to take it.
+  Detach a block to keep it as a plain copy.
+- **Keep editing in place.** Reorder by drag or keyboard, resize figures, and
+  jump back to Chart Studio or Graph Studio to adjust a figure.
+- **Export** to Word, PDF, PowerPoint, HTML or Markdown, all blocks or only
+  the selected ones. Word, PDF and HTML exports use A4 pages by default, with
+  US Letter available.
+
+### Exports and projects
+
+- **Results:** Word, PDF, HTML, Markdown, Excel, CSV, JSON, LaTeX or a ZIP
+  bundle of the components; single tables to Excel or CSV.
+- **Data:** CSV, TSV, Excel, Parquet, Feather, JSON, JSON Lines, SQLite,
+  Stata and SAS XPORT, from the **Project** menu.
+- **Projects** save to one `.osstudio` file with data, results, charts, maps,
+  graphs, Findings and your figure and pane sizes, and reopen intact.
+
+### What uses the internet
+
+Nothing is sent anywhere unless you ask. Two kinds of feature can go online:
+
+- **Online basemaps for maps** (street and tile maps from providers such as
+  OpenFreeMap, OpenStreetMap and CARTO). The bundled offline basemaps are the
+  default; an online basemap is loaded only after you approve it.
+- **Fetch a public data series** from the import screen, which downloads one
+  series by its identifier from the World Bank. It is off until you turn on
+  public data downloads in Settings, and it records the address, retrieval
+  time and a checksum of what it downloaded. (The dialog also lists FRED, but
+  FRED downloads fail in this beta.)
+
+### Limits
+
+OpenStats Studio is prerelease software. Features, project formats and outputs
+may change, and defects may still be present. Automated tests check that each
+method runs on sample data and that its output is laid out properly. These
+are engineering checks, not independent statistical validation, so please
+review important specifications and results yourself.
+
+---
+
+## What's new in Beta 0.2.1
+
+Released 8 December 2026. This section lists what changed since Beta 0.2.0; the section above describes the whole program.
+
+### Map Studio (new)
+
+Maps now have their own studio, under **Map Studio** in the navigation. Pick a
+column with country names or codes, US states or counties, other regions, or
+latitude and longitude, and the map appears; unmatched names are listed for
+review with suggested matches. Three sample maps open offline.
+
+- Boundaries and Natural Earth basemaps are bundled, so maps work offline.
+  Online basemaps are optional and load only after you approve them.
+- Layer types include choropleth with several classification methods,
+  bivariate choropleth, proportional symbols, dot density, clusters, heat
+  maps, hexagon bins, flow lines, 3D extrusion, cartograms, small multiples
+  and a time slider.
+- Equal-area and other projections (Equal Earth, Robinson, Winkel Tripel,
+  Albers and more) as well as a 3D globe.
+- Legend, scale bar, north arrow, locator inset, labels and callouts; box and
+  lasso selection linked to your data rows; measuring and drawing tools.
+- Import GeoJSON, TopoJSON, zipped Shapefiles, KML and GPX. Export PNG (up to
+  4x), SVG, PDF and GeoJSON with the joined data, or send the map to Findings.
+- Local Moran, hot-spot and geographically weighted regression results have
+  an **Open in Map Studio** button in Results.
+- Maps saved in Chart Studio can be upgraded to Map Studio; the original
+  chart is kept.
+
+### Chart Studio
+
+- **Work on the chart itself.** Click any element to select it; the inspector
+  shows only that element's settings. Drag axis ends to change the range, with
+  alignment guides while you move things.
+- **More layers and layouts.** Reference bands, rug marks, marginal
+  distributions, error bars and zoom insets; small multiples and a second y
+  axis on any suitable chart; reversed and broken axes, date ticks and number
+  formats; gradients, opacity, marker shapes, bar width and drag-to-reorder
+  categories.
+- **Themes.** Curated themes, a palette editor that previews colour-vision
+  deficiencies, saved themes, a project default theme and **Apply theme to
+  all**. Copy the style of one element or chart and paste it onto another.
+- **Gallery.** Previews draw with your own variables, with a row of chart
+  types suggested for them.
+- **Finish.** Size presets for journal columns, a full page and a 16:9 slide;
+  copy as SVG or PNG; named version snapshots; a keyboard shortcuts panel.
+
+### Resize figures and panes
+
+Plots and diagrams in Results, charts and images in the Findings Builder, and
+the canvases of Chart Studio, Graph Studio and Map Studio can be resized by
+dragging an edge or corner. The figure is redrawn at the new size, so text
+stays the same size. A readout shows the size, and it snaps to common journal
+column widths. The size is saved with the project, and Findings exports use
+the width you set. Side panes in Results and the Data Manager have the same
+drag handles.
+
+### A calmer top bar
+
+- One **Project** menu replaces the separate Save project, Open project and
+  Export data buttons. It holds Save project, Save project as, Open project,
+  Export data and New project. A dot beside **Project** shows unsaved changes.
+- The navigation and side lists no longer hide themselves when you open
+  something. A **Full width** switch hides them when you want the room, and
+  the choice is remembered.
+- Every successful run now opens Results with the new run selected. If a run
+  finishes while you are working elsewhere, a notice offers to open it instead
+  of moving you.
+
+### Changes to defaults and reported numbers
+
+**Please check these if you reuse output from Beta 0.2.0.**
+
+1. **Findings exports use A4 by default.** Word, PDF and HTML exports from the
+   Findings Builder now default to A4 instead of US Letter, and wide tables
+   and figures are fitted to the A4 text width. US Letter is still available
+   in the export dialog. A report you exported before keeps its last page
+   size, so check the setting before re-exporting.
+2. **Plain table titles for ten methods.** Tables that carried an internal code
+   or a vague title now have a plain title, for example *State-space
+   forecasts*, *Transition probabilities* and *Reliability life-data fit*. The
+   methods are synthetic control, latent transition models, the ML
+   evaluation suite, nonlinear mixed-effects growth, equivalence and
+   sequential power, the Monte Carlo experiment workspace, reliability
+   life-data analysis, spatial point-pattern analysis, state-space models and
+   multivariate conditional volatility. Only titles change, not numbers.
+   Re-run the analysis to get the new titles in an export.
+3. **Repeated identical runs count once in the multiplicity adjustment.** In
+   the Study overview's recorded headline tests, running exactly the same
+   analysis again no longer adds a new test, so Holm and Benjamini-Hochberg
+   adjusted p-values can be smaller than in 0.2.0 if you had repeated runs. A
+   note says how many identical re-runs were not counted. Any change to the
+   options, data, filter, covariates or weights still counts as a new test.
+
+### Fixes from a button-by-button review of the app
+
+- p-values in follow-up suggestions read *p < 0.001* instead of *p = 0.000*.
+- Joining datasets on key columns of incompatible types gives a clear error.
+- Errors for damaged files name your file rather than a temporary path.
+- Recode rules are built in a form; there is no JSON to edit.
+- Comparing frequentist models offers only the tests that apply to them.
+- In Findings exports, uploaded images keep their title and alt text, and an
+  unresolved cross-reference prints as a plain note.
+- A Graph Studio run that finishes after you leave the screen still reaches
+  Results.
 
 ### Known limits
 
-- The builds are not code-signed. See [Install](README.md#install) for the one
-  extra step each system needs.
-- Interface text added in this release is in English only for now.
+- The builds are not code-signed; see [Install](README.md#install).
+- Text added in this release, including Map Studio and Chart Studio, is in
+  English only for now.
+- Fetching a FRED series from the import screen fails in this beta. World Bank
+  series download normally.
 - There is no automatic update. Install the new version over the old one; your
   projects are kept.
+- Automated checks that each method runs are engineering checks, not
+  independent statistical validation (see the [beta notice](README.md#beta-notice)).
 
 Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
@@ -131,6 +362,7 @@ Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.0** | 531 analysis methods across 32 families (up from 145); every table titled and described so it can be copied on its own; output options ticked in Setup reach the results for every method; eleven corrections to reported numbers (see the version history before reusing 0.1.x output) |
 | **0.1.4** | Qualitative and mixed-methods research workspace; methodology transparency (method cards, citations, study record); reworked method setup; one column can no longer fill two roles in one analysis |
 | **0.1.3** | Findings Builder; all 145 procedures verified against independent references (published critical-value tables, textbook examples, SciPy/statsmodels/scikit-learn/linearmodels/arch), correcting Grubbs, ADF/KPSS, ARIMA drift, sphericity, Mardia and more; mistyped options refused rather than silently ignored |
 | **0.1.2** | Standard regression output (coefficients + fit statistics, equation, ANOVA); plain-language **Note** column on every diagnostic; content-sized tables; exports matching the screen; independent map layers; reworked Chart Studio ribbon |
@@ -141,143 +373,133 @@ Full history: **[RELEASE_NOTES.md](RELEASE_NOTES.md)**
 
 ---
 
-## What you can do with it
-
-- Import, inspect and prepare common research datasets.
-- Run 531 analysis methods across 32 families — including
-  regression and GLMs, panel and causal econometrics, time series and
-  forecasting, survival, clinical and diagnostic statistics, quality and DOE,
-  survey and missing-data methods, Bayesian analysis, and machine-learning and
-  network workbenches.
-- Review structured output with diagnostics and plain-language guidance.
-- **Assemble a Findings notebook** — send any table, chart, graph, coefficient
-  plot or interpretation straight from Results into a structured document, add
-  headings, key findings, callouts, equations and notes around them, reorder by
-  drag or keyboard, and export the whole thing to Word, PDF, HTML or Markdown.
-  See [Findings Builder](#findings-builder) below.
-- Build charts, graphs and maps; export to Word, PDF, HTML, Markdown and Excel.
-- Save projects and reopen them with results intact.
-- Work locally by default. Optional online map layers are clearly identified
-  before any request is made.
-
----
-
-## Findings Builder
-
-Analysis usually ends with a pile of output and a separate document to write. The
-**Findings** screen closes that gap: it is a structured notebook that lives inside
-your project, built from the results you actually ran.
-
-**Send results straight in.** From Results, Chart Studio or Graph Studio, push any
-table, chart, graph, coefficient plot, diagnostic plot or generated interpretation
-into the notebook — or pull in a whole session's output at once with **Import
-session outputs**.
-
-**Write around your evidence.** Add headings and sections, **Key finding**
-callouts, info and warning boxes, equations, dividers and free text. Every block
-can carry its own caption, comment, limitations and follow-up note, so the
-caveats travel with the result instead of living in your head.
-
-**Choose how each block tracks its source.** Blocks are *live*, *copy* or
-*snapshot*. A live block follows the analysis it came from and can be refreshed
-with **Update from source** when you re-run with different options; a snapshot is
-deliberately frozen so a figure you have already written about cannot move under
-you.
-
-**Provenance is recorded, not reconstructed.** Each block stores the run, result,
-method, dataset, variables and execution time it came from — so months later you
-can still tell which analysis produced a given table.
-
-**Keep editing without leaving.** Reorder by drag or keyboard, collapse sections,
-jump back into Chart Studio or Graph Studio to adjust a figure in place, or
-download any chart as PNG.
-
-**Export the finished document** to **Word, PDF, HTML or Markdown** — all blocks
-or just the ones you select. Charts embed as images, tables as real tables.
-
-Notebooks are saved inside the project and reopen with it. The screen is fully
-keyboard-navigable and has a built-in shortcuts panel.
-
----
-
 ## Install
 
-The beta is free to try but is **not code-signed**, so macOS and Windows both
-show a warning the first time. That is expected. Each system needs one extra
-step, shown below. It takes about two minutes.
-
-### Mac (Apple Silicon: M1 or later, macOS 14 or later)
-
-1. **Download** `OpenStats-Studio-Beta-0.2.0-macOS-Apple-Silicon.dmg` from the table above.
-2. **Open the downloaded file** and drag **OpenStats Studio** onto the
-   **Applications** folder in the window that appears. If an older version is
-   there, choose **Replace**. Your projects are not affected.
-3. **Allow the app to open.** Open the **Terminal** app (press ⌘ Space, type
-   `Terminal`, press Return), paste this line and press Return:
-
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/OpenStats Studio.app"
-   ```
-
-   Nothing is printed when it works. This only removes the "downloaded from the
-   internet" tag that macOS adds; it does not change the app.
-4. **Open OpenStats Studio** from Applications or Launchpad. The first start
-   takes a little longer while the analysis engine loads.
-
-**If macOS says the app "is damaged and can't be opened"**, step 3 was skipped
-or mistyped. Run it again, exactly as written, then open the app.
-
-**If macOS says the developer "cannot be verified"**, open **System Settings →
-Privacy & Security**, scroll down to **Security** and choose **Open Anyway**.
-
-Intel Macs and macOS 13 or earlier are not supported in this beta.
+The beta is free to try. It is **not code-signed**, so Windows and macOS both
+treat it as an app from an unknown developer and ask you to approve it. That is expected. The steps
+below show each message you will see and exactly what to click. It takes about
+two minutes. You do not need Python, R or an administrator account.
 
 ### Windows 10 and 11
 
-1. **Pick your installer.** Open **Settings → System → About** and read
-   **System type**:
-   - "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.0-Windows-x64-setup.exe`
-   - "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.0-Windows-ARM64-setup.exe`
-2. **Run the downloaded file.** Windows shows a blue box, **"Windows protected
-   your PC"**. Click **More info**, then **Run anyway**.
-3. **Follow the installer**, then start **OpenStats Studio** from the Start
-   menu. The first start takes a little longer while the analysis engine loads.
+**1. Pick the right installer.** Open **Settings → System → About** and read
+**System type**:
 
-**If there is no "Run anyway" button**, right-click the downloaded file, choose
-**Properties**, tick **Unblock** at the bottom of the General tab, click **OK**
-and run it again.
+- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe`
+- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.1-Windows-ARM64-setup.exe`
 
-**If your antivirus removes the file**, restore it from **Windows Security →
-Virus & threat protection → Protection history**, but only after the checksum
-below matches.
+**2. Keep the download if your browser warns about it.**
 
-You do not need Python, R or an internet connection to run analyses.
+- **Microsoft Edge** may say the file "isn't commonly downloaded". Hover over
+  the download, click the **three dots (…)**, choose **Keep**, then
+  **Show more**, then **Keep anyway**.
+- **Chrome** may say the file "is not commonly downloaded and may be
+  dangerous". Click the arrow next to the message and choose **Keep**, or open
+  **Downloads** (Ctrl + J) and choose **Keep dangerous file**.
+- **Firefox** normally saves the file without a warning.
+
+**3. Run the installer and approve the Windows warning.** Double-click the
+downloaded file. Windows shows a blue box titled **"Windows protected your
+PC"**, with the publisher listed as "Unknown publisher".
+
+1. Click **More info** (the small link under the text).
+2. Click **Run anyway** (the button that appears at the bottom).
+
+**4. Follow the installer.** Choose **Next** and **Install**. It installs for
+your Windows user only, so it does not normally ask for an administrator
+password. On Windows 10, the installer may download Microsoft's WebView2
+component the first time; let it finish (this needs an internet connection
+once). Windows 11 already includes it.
+
+**5. Start OpenStats Studio** from the Start menu. The first start takes a
+little longer while the analysis engine loads.
+
+**If something blocks you**
+
+| What you see | What to do |
+| --- | --- |
+| The blue box has no **Run anyway** button | Right-click the downloaded file, choose **Properties**, tick **Unblock** at the bottom of the **General** tab, click **OK**, then run it again. |
+| "Smart App Control blocked an app that may be unsafe" (some Windows 11 PCs) | Smart App Control blocks every unsigned app and has no "run anyway" option. It can only be turned off for the whole PC (**Windows Security → App & browser control → Smart App Control settings**), and Windows does not let you turn it back on without resetting the PC. We suggest using a different PC for this beta rather than turning it off. |
+| Your antivirus removes or quarantines the file | Check the file against the checksum below. If it matches, restore the file from **Windows Security → Virus & threat protection → Protection history** (or your antivirus's quarantine list) and run it again. |
+| A work or university PC refuses to install | Managed PCs often block unsigned apps. Ask your IT team, or use a personal PC. |
+| Windows Firewall asks about the analysis engine | You can choose **Cancel**. The engine only talks to the app on your own computer and does not need network access. |
+
+### Mac (Apple Silicon: M1 or later, macOS 14 or later)
+
+**1. Download** `OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+GitHub, choose **Allow**.
+
+**2. Open the downloaded file** and drag **OpenStats Studio** onto the
+**Applications** folder in the window that appears. If an older version is
+there, choose **Replace**. Your projects are not affected.
+
+**3. Open the app once so macOS records it.** Open **Applications** and
+double-click **OpenStats Studio**. macOS stops it with a message that it could
+not verify the app (the wording depends on your macOS version, for example
+"Apple could not verify 'OpenStats Studio' is free of malware"). Click **Done**
+(or **Cancel**). Do **not** click **Move to Bin**.
+
+**4. Approve the app in System Settings.**
+
+1. Open the **Apple menu → System Settings → Privacy & Security**.
+2. Scroll down to the **Security** section. You will see a line saying
+   **"OpenStats Studio" was blocked to protect your Mac**.
+3. Click **Open Anyway** next to it.
+4. Enter your Mac password or use Touch ID when asked.
+5. In the last dialog, click **Open Anyway** (or **Open**).
+
+macOS remembers this, so the app opens normally from then on. The first start
+takes a little longer while the analysis engine loads.
+
+On macOS 14 you can use a shortcut instead of steps 3 and 4: in
+**Applications**, hold **Control** and click **OpenStats Studio**, choose
+**Open**, then click **Open** in the dialog.
+
+**If macOS says the app "is damaged and can't be opened"**, or there is no
+**Open Anyway** button, use Terminal instead. Open the **Terminal** app (press
+⌘ Space, type `Terminal`, press Return), paste this line and press Return:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/OpenStats Studio.app"
+```
+
+Nothing is printed when it works. The command only removes the "downloaded from
+the internet" tag that macOS adds to the app; it does not change the app or any
+security setting. Then open OpenStats Studio from Applications.
+
+**The first time you open or save a file**, macOS may ask whether OpenStats
+Studio can access your Documents, Desktop or Downloads folder. Choose **Allow**
+for the folders where you keep your data.
+
+Intel Macs and macOS 13 or earlier are not supported in this beta.
 
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.0-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.1-beta.1)). If the value you get is different,
 delete the file and download it again.
+
+- **Windows**, in Command Prompt (replace the file name if you downloaded the
+  ARM64 installer):
+
+  ```bat
+  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.1-Windows-x64-setup.exe" SHA256
+  ```
 
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.0-macOS-Apple-Silicon.dmg
-  ```
-
-- **Windows**, in Command Prompt:
-
-  ```bat
-  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.0-Windows-x64-setup.exe" SHA256
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.1-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing
 
 - **Update:** install the new version over the old one. Saved projects stay
-  where you saved them.
-- **Remove on Mac:** drag OpenStats Studio from Applications to the Bin.
+  where you saved them. On Windows you will see the same warnings again; on a
+  Mac you approve the new version once more in **Privacy & Security**.
 - **Remove on Windows:** **Settings → Apps → Installed apps → OpenStats Studio
   → Uninstall**.
+- **Remove on Mac:** drag OpenStats Studio from Applications to the Bin.
 
 ---
 
