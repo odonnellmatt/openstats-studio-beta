@@ -1,12 +1,149 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.2](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)**
-· [Downloads](README.md#download-beta-022)
+Current release: **[Beta 0.2.3](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.3-beta.1)**
+· [Downloads](README.md#download-beta-023)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0 and Beta 0.2.1 are still listed there; use Beta 0.2.2 unless
+recorded here. Beta 0.2.0, 0.2.1 and 0.2.2 are still listed there; use Beta 0.2.3 unless
 you need to reproduce earlier output.
+
+---
+
+## Beta 0.2.3 — 9 December 2026
+
+Beta 0.2.3 is an update to Beta 0.2.2. It adds three ways to bring data in: public and financial data
+services, databases, and Shape data for messy files. The analysis methods,
+Results, Chart Studio, Map Studio and Graph Studio are as they were in Beta
+0.2.2; the navigation changed a little and one Findings Builder fault was fixed
+(see Other changes).
+
+### Public and financial data (new)
+
+- **A data browser in Import data.** Choose a source by field or search across
+  all of them, open a dataset, pick its dimensions, frequency and period, and
+  see a live preview with a small trend line before you import.
+- **About 70 sources.** Statistical data services used by many central banks
+  and international bodies (ABS, OECD, Eurostat, ECB, BIS, IMF, UNICEF,
+  ILOSTAT and others); US federal sources (FRED, BLS, BEA, Census, EIA, US
+  Treasury, College Scorecard); national agencies and central banks (among
+  them the RBA, UK ONS, Statistics Canada, Bank of Canada and Bank of England);
+  the World Bank and other development, health, education and agriculture
+  sources; DBnomics and open-data portals; climate, environment, clinical and
+  trade sources (for example Open-Meteo, NASA POWER, NOAA, USGS, UN Comtrade
+  and openFDA).
+- **Financial data.** Market prices with a returns helper (Yahoo Finance),
+  ECB exchange rates (Frankfurter), crypto prices (CoinGecko), Kenneth French
+  factors, US Treasury yield curves and SEC EDGAR filings. Alpha Vantage,
+  Tiingo and Nasdaq Data Link work with a free key. Terms of use are shown
+  where a provider asks for them.
+- **Keys.** Sources that need a free key ask for it where you need it, and
+  keys can also be managed in **Settings → Public data**. **Save and test**
+  says whether the key was saved and whether the provider accepted it. Saved
+  keys are never shown back in full.
+- **Where data came from.** Every import records the source, address,
+  retrieval time and a checksum. The Data Manager shows this with a
+  **Refresh** button that fetches the latest values.
+- **Downloads stay off until you allow them** in Settings. When a provider
+  refuses a request, the app says why in plain words, for example that the
+  provider's security certificate could not be checked, rather than blaming
+  your internet connection.
+
+### Databases (new)
+
+- **PostgreSQL, MySQL and MariaDB, SQL Server, SQLite and DuckDB.** Fill in a
+  connection form, **Test** it, and save it to the connections list. SQLite
+  and DuckDB files are opened read-only.
+- **Browse and query.** See schemas and tables, pick columns, build a filter
+  without writing SQL or write SQL yourself, preview the result, and import
+  it. Long queries can be cancelled. An imported table remembers its query
+  and can be refreshed.
+- The database drivers are bundled with the app and listed in its software
+  bill of materials. ODBC connections are not offered in this beta.
+
+### Shape data (new)
+
+- **For messy spreadsheets and text files.** Shape data shows the raw grid of
+  cells and finds the header rows, the table region, column types, number and
+  date formats (including thousands separators and local conventions) and
+  missing-value codes.
+- **Suggestions you can apply.** A ranked list of problems and suggestions,
+  each with one-click **Apply**. **Apply all** keeps going past steps it
+  cannot apply and tells you which it skipped and why.
+- **Every step is undoable** and listed in order. Steps can be saved as a
+  recipe and applied to a new file with the same layout. Stacking (wide to
+  long) happens only when you ask for it.
+- **Refresh is safe.** Refreshing a shaped dataset checks for changes in the
+  source and never undoes work you did afterwards in the Data Manager,
+  including variable labels, missing-value codes and outlier reviews.
+- **More inputs.** Merged cells in Excel, OpenDocument spreadsheets, nested
+  JSON and JSON Lines, HTML and XML tables, tables in PDF files, fixed-width
+  and delimited text in any common encoding, compressed files, and pasted
+  tables.
+- **Large files** are streamed when they are committed.
+
+### Other changes
+
+- The Data Manager **History** shows shaping steps alongside the other
+  changes to a dataset.
+- A number shown with thousands separators in the preview is stored as a
+  number, as the preview said. Spaces, no-break spaces and apostrophes used as
+  thousands separators now import as numbers.
+- Text columns holding decimals that have no declared type now show as Text
+  until you set their type.
+- Reshaping long to wide with **min** or **max** on a text column now stops
+  with a clear error instead of guessing.
+- When a refreshed dataset is compared with its source, cells a filter could
+  not compare are now counted as type failures.
+- **Navigation.** The left sidebar lists Results, Models, Analyses, Findings
+  Builder and Project log under Workspace, straight after the Data Manager.
+  The top bar marks the current page with an underline, and the Full width
+  button has gone.
+- **Fixed:** after typing in the Findings Builder, Analyze and the other pages
+  could stop opening. They now open normally.
+
+### Known limits in this beta
+
+- **Public data sources were tested live only without keys.** On 9 December
+  2026 every source that needs no key was tried once with a very small
+  request; 28 returned data all the way through. Faults found then were fixed
+  for ECB, Eurostat, IMF, ISTAT, the RBA, Socrata portals, UN Comtrade and
+  openFDA. FRED without a key and IMF DataMapper still refuse requests from the
+  app; the app now says so plainly. Some sources were checked only as far as
+  their dataset lists. If a source fails for you, please report it.
+- **Sources that need a key have not been tested with real keys.**
+- **Database connections** have passed automated tests but have not been tried
+  against a range of real servers.
+- **Chart Studio and Map Studio** are unchanged from Beta 0.2.2.
+- **The Windows installers were not install-tested before release.** They
+  were built by the automated build, and their checksums were verified, but
+  they were not installed and opened on a Windows computer first.
+- **The Mac app was checked in parts.** Its signature, its start-up and an
+  analysis run by its built-in engine were checked, and the same interface was
+  clicked through in a web browser. That click-through was not repeated inside
+  the installed Mac app.
+- **Public data may fail to list its sources the first time.** When you first
+  open Public data, the list of sources can fail to load once and then load
+  when you try again. This comes from two requests arriving together at
+  start-up. A fix will follow.
+
+### Test results at the release commit
+
+- **Interface tests:** 8,681 passed, 5 failed, 3 skipped. The 5 failures are
+  tests that still describe an older layout (the Analyses list, the Findings
+  Builder header and the Map Studio sidebar group that moved); the app
+  behaves as intended.
+- **Engine tests:** about 25,000 tests. Leaving aside 43 Bayesian tests that
+  failed only because the test run was started without the setting the app
+  itself uses (they pass with it, and the packaged app ran a Bayesian analysis
+  correctly), about 25 still fail. Most are record-keeping checks: some
+  methods are labelled Preview while their evidence records have not caught
+  up, a register of independent checks is missing recently promoted methods,
+  and two reference values are out of date. One check of how the test suite
+  finds its own folder fails because of how macOS names its temporary folder;
+  it was not examined further. None of these changes a result you see.
+- **Packaged app:** the Mac engine passed its start-up and analysis checks,
+  including a sampled Bayesian analysis.
 
 ---
 

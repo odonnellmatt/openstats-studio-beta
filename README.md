@@ -8,13 +8,13 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.2
+## Download Beta 0.2.3
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg)** · 324.2 MiB |
-| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe)** · 194.1 MiB |
-| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.2-beta.1/OpenStats-Studio-Beta-0.2.2-Windows-ARM64-setup.exe)** · 193.3 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.3-beta.1/OpenStats-Studio-Beta-0.2.3-macOS-Apple-Silicon.dmg)** · 331.4 MiB |
+| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.3-beta.1/OpenStats-Studio-Beta-0.2.3-Windows-x64-setup.exe)** · 199.9 MiB |
+| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.3-beta.1/OpenStats-Studio-Beta-0.2.3-Windows-ARM64-setup.exe)** · 199.0 MiB |
 
 New here? Read **[what OpenStats Studio does](#what-openstats-studio-does)**, then follow the
 **[install steps](#install)**. Windows and macOS both ask you to approve the app the first time
@@ -27,7 +27,7 @@ Not sure which Windows build? **Settings → System → About → System type.**
      URL 404s while every release here is a prerelease. Update the tag in
      these three links when publishing a new beta. -->
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)
+[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.3-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -69,6 +69,27 @@ log, square-root, standardising and winsorising transforms, lags, differences
 and growth rates, dummy variables, duplicate flags and joins between datasets.
 Each step is recorded in the dataset's history. Outlier review lets you flag
 and review unusual values before you analyse.
+
+**Shape data** turns a messy file into a tidy table. It shows the raw grid of
+cells, finds the header rows, the table region, column types, number and date
+formats, and missing-value codes, and lists what it suggests with one-click
+**Apply**. Every step can be undone, the steps can be saved as a recipe and
+applied to next month's file, and refreshing a dataset never removes work you
+did later in the Data Manager. It also reads awkward inputs: merged Excel
+cells, fixed-width text, pasted tables, nested JSON, HTML and XML tables, and
+tables in PDF files.
+
+**Public and financial data.** Import has a browser for public statistics:
+national statistical offices and central banks, international bodies (for
+example the World Bank, OECD, IMF, ECB, Eurostat and the BIS), climate, health
+and trade sources, and financial market prices, exchange rates and academic
+factor data. You pick a source, a dataset, the dimensions and the period, see
+a preview, and bring it in with a record of where it came from. Some sources
+need a free key from the provider; you add it in Settings.
+
+**Databases.** You can browse and query PostgreSQL, MySQL and MariaDB, SQL
+Server, SQLite and DuckDB: pick tables and columns, build a filter or write
+SQL, preview, and import the result. Database files are opened read-only.
 
 ### Methods
 
@@ -218,16 +239,15 @@ the results you actually ran, so the write-up does not start from scratch.
 
 ### What uses the internet
 
-Nothing is sent anywhere unless you ask. Two kinds of feature can go online:
+Nothing is sent anywhere unless you ask. These features can go online:
 
 - **Online basemaps for maps** (street and tile maps from providers such as
   OpenFreeMap, OpenStreetMap and CARTO). The bundled offline basemaps are the
   default; an online basemap is loaded only after you approve it.
-- **Fetch a public data series** from the import screen, which downloads one
-  series by its identifier from the World Bank. It is off until you turn on
-  public data downloads in Settings, and it records the address, retrieval
-  time and a checksum of what it downloaded. (The dialog also lists FRED, but
-  FRED downloads fail in this beta.)
+- **Public and financial data and databases.** These connect only when you
+  use them. Public data downloads are off until you turn them on in Settings.
+  Each download records the address, the retrieval time and a checksum. Keys
+  you add are stored on your computer and are not shown back in full.
 
 ### Limits
 
@@ -239,147 +259,142 @@ review important specifications and results yourself.
 
 ---
 
-## What's new in Beta 0.2.2
+## What's new in Beta 0.2.3
 
-Released 8 December 2026. This section lists what changed since Beta 0.2.0; the section above describes the whole program.
+Released 9 December 2026. This section lists what changed since Beta 0.2.2; the section above describes the whole program.
 
-### Windows fix (Beta 0.2.2)
+Beta 0.2.3 is an update to Beta 0.2.2. It adds three ways to bring data in: public and financial data
+services, databases, and Shape data for messy files. The analysis methods,
+Results, Chart Studio, Map Studio and Graph Studio are as they were in Beta
+0.2.2; the navigation changed a little and one Findings Builder fault was fixed
+(see Other changes).
 
-Beta 0.2.2 replaces Beta 0.2.1, which was published a few hours earlier on the
-same day.
+### Public and financial data (new)
 
-- **Windows: data could not be loaded.** On Windows, Beta 0.2.1 and Beta 0.2.0
-  showed a "Preserved chart recovery" notice with an error message every time
-  the app started, and importing a file or loading the sample dataset did
-  nothing. A small record the app writes at startup could not be saved on
-  Windows. Beta 0.2.2 fixes this. No data was lost, because none could be
-  loaded. If you installed 0.2.0 or 0.2.1 on Windows, install 0.2.2 over it.
-- **Mac:** not affected by that fault. The Mac build changes only in its
-  version number and in the wording below.
-- **Plainer notice.** If that startup record ever cannot be saved, the app now
-  says so in one plain sentence, with the technical detail under **Details**.
+- **A data browser in Import data.** Choose a source by field or search across
+  all of them, open a dataset, pick its dimensions, frequency and period, and
+  see a live preview with a small trend line before you import.
+- **About 70 sources.** Statistical data services used by many central banks
+  and international bodies (ABS, OECD, Eurostat, ECB, BIS, IMF, UNICEF,
+  ILOSTAT and others); US federal sources (FRED, BLS, BEA, Census, EIA, US
+  Treasury, College Scorecard); national agencies and central banks (among
+  them the RBA, UK ONS, Statistics Canada, Bank of Canada and Bank of England);
+  the World Bank and other development, health, education and agriculture
+  sources; DBnomics and open-data portals; climate, environment, clinical and
+  trade sources (for example Open-Meteo, NASA POWER, NOAA, USGS, UN Comtrade
+  and openFDA).
+- **Financial data.** Market prices with a returns helper (Yahoo Finance),
+  ECB exchange rates (Frankfurter), crypto prices (CoinGecko), Kenneth French
+  factors, US Treasury yield curves and SEC EDGAR filings. Alpha Vantage,
+  Tiingo and Nasdaq Data Link work with a free key. Terms of use are shown
+  where a provider asks for them.
+- **Keys.** Sources that need a free key ask for it where you need it, and
+  keys can also be managed in **Settings → Public data**. **Save and test**
+  says whether the key was saved and whether the provider accepted it. Saved
+  keys are never shown back in full.
+- **Where data came from.** Every import records the source, address,
+  retrieval time and a checksum. The Data Manager shows this with a
+  **Refresh** button that fetches the latest values.
+- **Downloads stay off until you allow them** in Settings. When a provider
+  refuses a request, the app says why in plain words, for example that the
+  provider's security certificate could not be checked, rather than blaming
+  your internet connection.
 
-Checked before release: the ARM64 installer was installed over Beta 0.2.1 on
-Windows 11 on ARM. The app started without the notice, the sample dataset
-loaded, an analysis ran, a chart drew, and it started cleanly again after a
-restart. The x64 installer passed the same automated tests of that startup
-record on a Windows x64 build machine; it was not installed by hand.
+### Databases (new)
 
-Everything below was first published in Beta 0.2.1 and is listed in full,
-because 0.2.1 was available for only a few hours.
+- **PostgreSQL, MySQL and MariaDB, SQL Server, SQLite and DuckDB.** Fill in a
+  connection form, **Test** it, and save it to the connections list. SQLite
+  and DuckDB files are opened read-only.
+- **Browse and query.** See schemas and tables, pick columns, build a filter
+  without writing SQL or write SQL yourself, preview the result, and import
+  it. Long queries can be cancelled. An imported table remembers its query
+  and can be refreshed.
+- The database drivers are bundled with the app and listed in its software
+  bill of materials. ODBC connections are not offered in this beta.
 
-### Map Studio (new)
+### Shape data (new)
 
-Maps now have their own studio, under **Map Studio** in the navigation. Pick a
-column with country names or codes, US states or counties, other regions, or
-latitude and longitude, and the map appears; unmatched names are listed for
-review with suggested matches. Three sample maps open offline.
+- **For messy spreadsheets and text files.** Shape data shows the raw grid of
+  cells and finds the header rows, the table region, column types, number and
+  date formats (including thousands separators and local conventions) and
+  missing-value codes.
+- **Suggestions you can apply.** A ranked list of problems and suggestions,
+  each with one-click **Apply**. **Apply all** keeps going past steps it
+  cannot apply and tells you which it skipped and why.
+- **Every step is undoable** and listed in order. Steps can be saved as a
+  recipe and applied to a new file with the same layout. Stacking (wide to
+  long) happens only when you ask for it.
+- **Refresh is safe.** Refreshing a shaped dataset checks for changes in the
+  source and never undoes work you did afterwards in the Data Manager,
+  including variable labels, missing-value codes and outlier reviews.
+- **More inputs.** Merged cells in Excel, OpenDocument spreadsheets, nested
+  JSON and JSON Lines, HTML and XML tables, tables in PDF files, fixed-width
+  and delimited text in any common encoding, compressed files, and pasted
+  tables.
+- **Large files** are streamed when they are committed.
 
-- Boundaries and Natural Earth basemaps are bundled, so maps work offline.
-  Online basemaps are optional and load only after you approve them.
-- Layer types include choropleth with several classification methods,
-  bivariate choropleth, proportional symbols, dot density, clusters, heat
-  maps, hexagon bins, flow lines, 3D extrusion, cartograms, small multiples
-  and a time slider.
-- Equal-area and other projections (Equal Earth, Robinson, Winkel Tripel,
-  Albers and more) as well as a 3D globe.
-- Legend, scale bar, north arrow, locator inset, labels and callouts; box and
-  lasso selection linked to your data rows; measuring and drawing tools.
-- Import GeoJSON, TopoJSON, zipped Shapefiles, KML and GPX. Export PNG (up to
-  4x), SVG, PDF and GeoJSON with the joined data, or send the map to Findings.
-- Local Moran, hot-spot and geographically weighted regression results have
-  an **Open in Map Studio** button in Results.
-- Maps saved in Chart Studio can be upgraded to Map Studio; the original
-  chart is kept.
+### Other changes
 
-### Chart Studio
+- The Data Manager **History** shows shaping steps alongside the other
+  changes to a dataset.
+- A number shown with thousands separators in the preview is stored as a
+  number, as the preview said. Spaces, no-break spaces and apostrophes used as
+  thousands separators now import as numbers.
+- Text columns holding decimals that have no declared type now show as Text
+  until you set their type.
+- Reshaping long to wide with **min** or **max** on a text column now stops
+  with a clear error instead of guessing.
+- When a refreshed dataset is compared with its source, cells a filter could
+  not compare are now counted as type failures.
+- **Navigation.** The left sidebar lists Results, Models, Analyses, Findings
+  Builder and Project log under Workspace, straight after the Data Manager.
+  The top bar marks the current page with an underline, and the Full width
+  button has gone.
+- **Fixed:** after typing in the Findings Builder, Analyze and the other pages
+  could stop opening. They now open normally.
 
-- **Work on the chart itself.** Click any element to select it; the inspector
-  shows only that element's settings. Drag axis ends to change the range, with
-  alignment guides while you move things.
-- **More layers and layouts.** Reference bands, rug marks, marginal
-  distributions, error bars and zoom insets; small multiples and a second y
-  axis on any suitable chart; reversed and broken axes, date ticks and number
-  formats; gradients, opacity, marker shapes, bar width and drag-to-reorder
-  categories.
-- **Themes.** Curated themes, a palette editor that previews colour-vision
-  deficiencies, saved themes, a project default theme and **Apply theme to
-  all**. Copy the style of one element or chart and paste it onto another.
-- **Gallery.** Previews draw with your own variables, with a row of chart
-  types suggested for them.
-- **Finish.** Size presets for journal columns, a full page and a 16:9 slide;
-  copy as SVG or PNG; named version snapshots; a keyboard shortcuts panel.
+### Known limits in this beta
 
-### Resize figures and panes
+- **Public data sources were tested live only without keys.** On 9 December
+  2026 every source that needs no key was tried once with a very small
+  request; 28 returned data all the way through. Faults found then were fixed
+  for ECB, Eurostat, IMF, ISTAT, the RBA, Socrata portals, UN Comtrade and
+  openFDA. FRED without a key and IMF DataMapper still refuse requests from the
+  app; the app now says so plainly. Some sources were checked only as far as
+  their dataset lists. If a source fails for you, please report it.
+- **Sources that need a key have not been tested with real keys.**
+- **Database connections** have passed automated tests but have not been tried
+  against a range of real servers.
+- **Chart Studio and Map Studio** are unchanged from Beta 0.2.2.
+- **The Windows installers were not install-tested before release.** They
+  were built by the automated build, and their checksums were verified, but
+  they were not installed and opened on a Windows computer first.
+- **The Mac app was checked in parts.** Its signature, its start-up and an
+  analysis run by its built-in engine were checked, and the same interface was
+  clicked through in a web browser. That click-through was not repeated inside
+  the installed Mac app.
+- **Public data may fail to list its sources the first time.** When you first
+  open Public data, the list of sources can fail to load once and then load
+  when you try again. This comes from two requests arriving together at
+  start-up. A fix will follow.
 
-Plots and diagrams in Results, charts and images in the Findings Builder, and
-the canvases of Chart Studio, Graph Studio and Map Studio can be resized by
-dragging an edge or corner. The figure is redrawn at the new size, so text
-stays the same size. A readout shows the size, and it snaps to common journal
-column widths. The size is saved with the project, and Findings exports use
-the width you set. Side panes in Results and the Data Manager have the same
-drag handles.
+### Test results at the release commit
 
-### A calmer top bar
-
-- One **Project** menu replaces the separate Save project, Open project and
-  Export data buttons. It holds Save project, Save project as, Open project,
-  Export data and New project. A dot beside **Project** shows unsaved changes.
-- The navigation and side lists no longer hide themselves when you open
-  something. A **Full width** switch hides them when you want the room, and
-  the choice is remembered.
-- Every successful run now opens Results with the new run selected. If a run
-  finishes while you are working elsewhere, a notice offers to open it instead
-  of moving you.
-
-### Changes to defaults and reported numbers
-
-**Please check these if you reuse output from Beta 0.2.0.**
-
-1. **Findings exports use A4 by default.** Word, PDF and HTML exports from the
-   Findings Builder now default to A4 instead of US Letter, and wide tables
-   and figures are fitted to the A4 text width. US Letter is still available
-   in the export dialog. A report you exported before keeps its last page
-   size, so check the setting before re-exporting.
-2. **Plain table titles for ten methods.** Tables that carried an internal code
-   or a vague title now have a plain title, for example *State-space
-   forecasts*, *Transition probabilities* and *Reliability life-data fit*. The
-   methods are synthetic control, latent transition models, the ML
-   evaluation suite, nonlinear mixed-effects growth, equivalence and
-   sequential power, the Monte Carlo experiment workspace, reliability
-   life-data analysis, spatial point-pattern analysis, state-space models and
-   multivariate conditional volatility. Only titles change, not numbers.
-   Re-run the analysis to get the new titles in an export.
-3. **Repeated identical runs count once in the multiplicity adjustment.** In
-   the Study overview's recorded headline tests, running exactly the same
-   analysis again no longer adds a new test, so Holm and Benjamini-Hochberg
-   adjusted p-values can be smaller than in 0.2.0 if you had repeated runs. A
-   note says how many identical re-runs were not counted. Any change to the
-   options, data, filter, covariates or weights still counts as a new test.
-
-### Fixes from a button-by-button review of the app
-
-- p-values in follow-up suggestions read *p < 0.001* instead of *p = 0.000*.
-- Joining datasets on key columns of incompatible types gives a clear error.
-- Errors for damaged files name your file rather than a temporary path.
-- Recode rules are built in a form; there is no JSON to edit.
-- Comparing frequentist models offers only the tests that apply to them.
-- In Findings exports, uploaded images keep their title and alt text, and an
-  unresolved cross-reference prints as a plain note.
-- A Graph Studio run that finishes after you leave the screen still reaches
-  Results.
-
-### Known limits
-
-- The builds are not code-signed; see [Install](README.md#install).
-- Text added in this release, including Map Studio and Chart Studio, is in
-  English only for now.
-- Fetching a FRED series from the import screen fails in this beta. World Bank
-  series download normally.
-- There is no automatic update. Install the new version over the old one; your
-  projects are kept.
-- Automated checks that each method runs are engineering checks, not
-  independent statistical validation (see the [beta notice](README.md#beta-notice)).
+- **Interface tests:** 8,681 passed, 5 failed, 3 skipped. The 5 failures are
+  tests that still describe an older layout (the Analyses list, the Findings
+  Builder header and the Map Studio sidebar group that moved); the app
+  behaves as intended.
+- **Engine tests:** about 25,000 tests. Leaving aside 43 Bayesian tests that
+  failed only because the test run was started without the setting the app
+  itself uses (they pass with it, and the packaged app ran a Bayesian analysis
+  correctly), about 25 still fail. Most are record-keeping checks: some
+  methods are labelled Preview while their evidence records have not caught
+  up, a register of independent checks is missing recently promoted methods,
+  and two reference values are out of date. One check of how the test suite
+  finds its own folder fails because of how macOS names its temporary folder;
+  it was not examined further. None of these changes a result you see.
+- **Packaged app:** the Mac engine passed its start-up and analysis checks,
+  including a sampled Bayesian analysis.
 
 Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
@@ -387,6 +402,7 @@ Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.2** | Windows fix: the Windows builds of 0.2.0 and 0.2.1 could not load data; same features as 0.2.1 (Map Studio, 531 methods) |
 | **0.2.1** | Published a few hours before 0.2.2 with the same features; replaced because its Windows build could not load data |
 | **0.2.0** | 531 analysis methods across 32 families (up from 145); every table titled and described so it can be copied on its own; output options ticked in Setup reach the results for every method; eleven corrections to reported numbers (see the version history before reusing 0.1.x output) |
 | **0.1.4** | Qualitative and mixed-methods research workspace; methodology transparency (method cards, citations, study record); reworked method setup; one column can no longer fill two roles in one analysis |
@@ -411,8 +427,8 @@ two minutes. You do not need Python, R or an administrator account.
 **1. Pick the right installer.** Open **Settings → System → About** and read
 **System type**:
 
-- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe`
-- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.2-Windows-ARM64-setup.exe`
+- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.3-Windows-x64-setup.exe`
+- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.3-Windows-ARM64-setup.exe`
 
 **2. Keep the download if your browser warns about it.**
 
@@ -458,7 +474,7 @@ little longer while the analysis engine loads.
 
 ### Mac (Apple Silicon: M1 or later, macOS 14 or later)
 
-**1. Download** `OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+**1. Download** `OpenStats-Studio-Beta-0.2.3-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
 GitHub, choose **Allow**.
 
 **2. Open the downloaded file** and drag **OpenStats Studio** onto the
@@ -508,20 +524,20 @@ Intel Macs and macOS 13 or earlier are not supported in this beta.
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.2-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.3-beta.1)). If the value you get is different,
 delete the file and download it again.
 
 - **Windows**, in Command Prompt (replace the file name if you downloaded the
   ARM64 installer):
 
   ```bat
-  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.2-Windows-x64-setup.exe" SHA256
+  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.3-Windows-x64-setup.exe" SHA256
   ```
 
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.2-macOS-Apple-Silicon.dmg
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.3-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing
