@@ -1,3 +1,3 @@
-0ce04e5d4eeb05661331e197439a4f78c0a0e261a5806f5530a570545fc60e0f  OpenStats-Studio-Beta-0.2.3-macOS-Apple-Silicon.dmg
-4eb0e10bc8b8b0bbb808e2a275ecd0225f429bdf1ce1bb2550846026794edf45  OpenStats-Studio-Beta-0.2.3-Windows-x64-setup.exe
-27ed75bb8ed009b01d77e94499200d76cb53733f7bb73f3e85685df1a3ac9686  OpenStats-Studio-Beta-0.2.3-Windows-ARM64-setup.exe
+c4a26116af842224693cebd2e84e1b1a2257800be052d3061f03df4b359a5b86  OpenStats-Studio-Beta-0.2.4-macOS-Apple-Silicon.dmg
+f37c28639e504bbc0a6854e0bf8d94176a6624b39515f420a5d2aea1a66a2cc1  OpenStats-Studio-Beta-0.2.4-Windows-x64-setup.exe
+c30ab3051eeef9775aadcb476176f1e953a766c546a4b6a3249aa0abdbe8f0f0  OpenStats-Studio-Beta-0.2.4-Windows-ARM64-setup.exe
