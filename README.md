@@ -8,13 +8,13 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.4
+## Download Beta 0.2.5
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.4-beta.1/OpenStats-Studio-Beta-0.2.4-macOS-Apple-Silicon.dmg)** · 338.2 MiB |
-| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.4-beta.1/OpenStats-Studio-Beta-0.2.4-Windows-x64-setup.exe)** · 206.4 MiB |
-| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.4-beta.1/OpenStats-Studio-Beta-0.2.4-Windows-ARM64-setup.exe)** · 205.5 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg)** · 344.4 MiB |
+| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-Windows-x64-setup.exe)** · 209.8 MiB |
+| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-Windows-ARM64-setup.exe)** · 208.9 MiB |
 
 New here? Read **[what OpenStats Studio does](#what-openstats-studio-does)**, then follow the
 **[install steps](#install)**. Windows and macOS both ask you to approve the app the first time
@@ -27,7 +27,7 @@ Not sure which Windows build? **Settings → System → About → System type.**
      URL 404s while every release here is a prerelease. Update the tag in
      these three links when publishing a new beta. -->
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.4-beta.1)
+[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -67,6 +67,9 @@ codes. The Data Editor and Data preparation screens cover the usual cleaning
 and transformation steps: recoding, computing new variables from expressions,
 log, square-root, standardising and winsorising transforms, lags, differences
 and growth rates, dummy variables, duplicate flags and joins between datasets.
+One **Combine** page joins datasets by matching rows on key columns, stacks
+rows, or puts series side by side by date across monthly, quarterly and
+yearly data, including financial years against calendar years.
 Each step is recorded in the dataset's history. Outlier review lets you flag
 and review unusual values before you analyse.
 
@@ -85,7 +88,8 @@ example the World Bank, OECD, IMF, ECB, Eurostat and the BIS), climate, health
 and trade sources, and financial market prices, exchange rates and academic
 factor data. You pick a source, a dataset, the dimensions and the period, see
 a preview, and bring it in with a record of where it came from. Some sources
-need a free key from the provider; you add it in Settings.
+need a free key from the provider; you add it in Settings. **My sources** lets
+you add your own data source by its web address, map its columns and save it.
 
 **Databases.** You can browse and query PostgreSQL, MySQL and MariaDB, SQL
 Server, SQLite and DuckDB: pick tables and columns, build a filter or write
@@ -114,7 +118,8 @@ and association, regression, Bayesian analysis, machine learning, graph and
 network analysis, time series, survival, power and planning, quality and
 diagnostics. Each method has a method card with its assumptions and
 references. A setup screen lists the variable roles and options, and refuses
-a setup that cannot run, with a plain reason.
+a setup that cannot run, with a plain reason. Methods with one outcome can be
+run for several outcomes in one step, with the results grouped together.
 
 A qualitative and mixed-methods workspace adds a codebook, coding, cases,
 memos, queries, matrices and a qualitative report.
@@ -153,7 +158,10 @@ chart itself: click an element to select it and the left pane shows only its
 settings; drag titles, legends and labels; double-click text to
 edit it; drag the ends of an axis to change its range. Layers add reference
 bands, rug marks, marginal distributions, error bars, significance brackets and
-zoom insets. Charts can be split into small multiples or given a second y axis.
+zoom insets. Most chart types take several variables at once, on one chart
+with a key or in panels, one per variable, with points, fit lines with their
+equations, smoothers and bands drawn for each. Charts can be split into small
+multiples or given a second y axis.
 Axes can be log, square-root, reversed or broken, with date ticks and number
 formats.
 
@@ -174,7 +182,8 @@ Map Studio makes maps from your data. Choose a column with place names, codes
 or coordinates and the map appears. It recognises country names and ISO codes,
 US states and county FIPS codes, other first-level regions, latitude and
 longitude pairs and WKT geometry. Names that do not match are listed for
-review, with suggested matches.
+review, with suggested matches, and you can fix the rest with a search; the
+fixes are saved with the project.
 
 - **Boundaries and basemaps work offline.** World countries, first-level
   regions, US states and counties and Australian states are bundled, with
@@ -265,218 +274,230 @@ review important specifications and results yourself.
 
 ---
 
-## What's new in Beta 0.2.4
+## What's new in Beta 0.2.5
 
-Released 10 December 2026. This section lists what changed since Beta 0.2.3; the section above describes the whole program.
+Released 12 December 2026. This section lists what changed since Beta 0.2.4; the section above describes the whole program.
 
-Beta 0.2.4 is an update to Beta 0.2.3. Chart Studio, Map Studio and Graph
-Studio were rebuilt around one layout, Map Studio gained a large set of new
-features, and public data series can now be combined into one dataset that
-checks itself for updates and exports as code. Public data has no row caps
-and 16 more sources, and Map Studio has many more base maps and overlays. Results and the rest of the
-app were made quieter and more consistent, and time-series methods now read
-quarterly, half-yearly and yearly dates correctly.
+Beta 0.2.5 is an update to Beta 0.2.4. Most charts now take several
+variables at once, datasets are joined from one Combine page, many methods
+can be run for each of several outcomes in one step, and Map Studio can draw
+one map per variable and recognise place names in your data. Large datasets draw and save much faster, and project
+files are much smaller. The qualitative workspace was rebuilt, several
+methods gained options, and faults found in testing on the iPad and the Mac
+were fixed.
 
-### One layout for the three studios
+**Projects saved by this build use project format 5 and do not open in Beta
+0.2.4 or earlier.** Beta 0.2.4 says so when you try, rather than opening the
+file. Projects from earlier betas open in 0.2.5 as before. Keep a copy of
+your project files before upgrading.
 
-- **Settings in one place.** Chart Studio, Map Studio and Graph Studio each
-  have two rows above the figure (the document row with Undo, Redo, Export,
-  Save, Publish to Results and Add to Findings; and a row of section tabs) and
-  one settings pane on the left showing the chosen section. Nothing sits to
-  the right of the figure or under it. On a narrow screen, such as an iPad
-  held upright, the pane becomes a sheet under the figure.
-- **Finding a setting.** Tabs with many sections list them at the top, and a
-  search can show only the settings you have changed.
-- **Chart Studio.** Opening a dataset shows the gallery first, with a row to
-  continue your last chart. A dated line or area chart opens as a finished
-  time series: title from the dataset, the unit on the value axis (for
-  example "Index, Sep 2025 = 100"), and up to five series named at their line
-  ends instead of in a key. A chart can fill the window. Layers can be added
-  on top of any chart (points, lines, smoothers, intervals, boxes, violins,
-  text and reference lines), including error bars by design (SD, SE,
-  confidence and prediction intervals, median and IQR). Every chart type
-  draws its axes the same way, so the Axis settings apply everywhere. New:
-  posterior interval plots for Bayesian results, Shape by on scatter
-  charts, colour groups in the scatterplot matrix, and a source note under the
-  figure that travels into every export. A chart can be saved as a reusable
-  type and rebuilt on another dataset.
-- **Graph Studio.** Network figures are ready for publication: arrows end at
-  the node's edge, two-way ties curve apart, and labels, title and legend fit
-  inside the figure. Five more layouts, notes you can place and resize on the
-  canvas, and Publish to Results shows the styled network.
+### Several variables on one chart
 
-### Map Studio
+- **20 chart types take several value variables:** line, area, bar, stacked
+  bar, scatter, histogram, density, frequency polygon, box plot, violin,
+  raincloud, ridgeline, probability plot, Mean ± CI, pie, donut, waffle,
+  dose–response, ROC and control charts. Tap or click a variable to add it
+  or remove it; the first variable is no longer replaced.
+- The variables can share one chart with a key, or be drawn as **Panels**,
+  one per variable. Line and area charts can put a variable on a **right
+  axis**. Histograms and frequency polygons can use one set of bins for all
+  variables or each variable's own.
+- Means, medians, fitted lines and other layers are drawn per variable and
+  named in the key. A panel's n counts the values it draws.
+- A chart's caption names the statistic it shows (for example Spearman's rho
+  or Kendall's tau on a correlation heat map, or "Mean of income" on a line
+  chart).
+- A legend that cannot fit shows the entries that fit and says how many are
+  not shown; the Legend tab names them.
+- Chart Studio's Data tab has a row filter (for example year = 2019).
+- **Layers** (points, fit lines with their equations, smoothers and bands)
+  can be added to every chart kind that can show them, for each variable.
+- Fit statistics on large scatter plots are computed from all rows, not
+  only the points drawn, and state the n they use.
+- Chart and map kinds are listed with the most-used first.
 
-- **Your own boundaries.** Shapefiles (zipped or as separate files),
-  GeoJSON, TopoJSON, KML and KMZ, GPX, WKT and GeoPackage, reprojected from
-  about 300 coordinate systems. States and provinces for every country,
-  Australian council areas, SA4 regions and postcodes, and UK local authority
-  districts now ship with the app.
-- **Places by name.** A column of town and city names can be placed on the
-  map offline, using a bundled list of about 34,000 places, with close
-  spellings offered for review.
-- **Classes you can see and edit.** A class editor over the distribution of
-  values, with breaks you can drag or type, class counts, and new head/tail,
-  geometric and defined-interval methods. Your own colour ramps and number
-  formats.
-- **More ways to show data.** Equal-area hexagon and square bins, clusters
-  that split as you zoom, density surfaces for heat maps, line widths and
-  symbol sizes read from a column, and side-by-side or difference maps that
-  compare two layers.
-- **Uncertainty and spatial statistics.** With a margin-of-error or
-  standard-error column, less reliable places are drawn paler or hatched.
-  Spatial statistics (such as Moran's I) read as a plain sentence with small
-  tables.
-- **Exploring.** Tooltips choose their own fields and can show a small chart
-  of a place over time; pinned cards stay beside their place; the line above
-  the map counts the selected places and rows.
-- **Pages and exports.** A map is laid out on a page (A4, A3, Letter, 16:9,
-  square or a custom size), with insets that are either a locator or a
-  detail. SVG and PDF exports keep text as text; an atlas exports one page
-  per value of a column. The map's credit names the data's source and the
-  base map's required attribution.
+### Combine
 
-### Combining public data series (new)
+- **One Combine page** for joining data, opened from the Data Manager
+  header, Home and the top of the Transform list: **Match rows** (join on
+  key columns), **Stack rows** (append) and **Side by side by date**. The
+  page suggests the key columns and says how many rows matched.
+- **Side by side by date** joins monthly, quarterly and yearly data,
+  including financial years against calendar years: a financial year is
+  matched to the calendar year it ends in, and you can choose otherwise.
+- Combined public data series are named by what tells them apart (for
+  example cpi_sydney, cpi_melbourne and cpi_australia instead of cpi,
+  cpi_abs and cpi_abs_2), with labels such as "All groups CPI · Sydney".
+  Names and labels can be edited on the Combine series page.
+- **Add series…** adds a series to an existing combined dataset as a new
+  version; **Add from this project…** adds a dataset already in the project.
 
-- **Combine list.** Next to **Add to project** in the public data browser,
-  **Add to combine list** collects series from one or more sources.
-- **Combine series.** Each series shows its frequency, unit, span and rows.
-  Choose how to match them (by date, by date and place, or on columns you
-  choose) and how to bring them to one frequency. A live summary shows the
-  result's frequency, rows and span before you create it.
-- **Readable results.** Period columns read as periods ("1948 Q3", "Aug
-  1990", "2025–26"), in the Data Manager, in result tables and in charts.
-  Variables get short plain names, and their units carry the base period
-  ("Index numbers, Sep 2025 = 100").
-- **Sources tab.** The Data Manager's Sources tab lists each series with its
-  provider, retrieval date, span and state, and the steps that built the
-  dataset in plain sentences.
-- **Update checks.** When the project opens (once per session, only if
-  downloads are allowed and you are online), the app checks whether newer
-  data is available and says so. An update keeps earlier versions; results,
-  charts and Findings made with older data are marked, and **Re-run all**
-  re-runs them on the new data.
-- **Code export.** A combined dataset exports as a ZIP with a commented
-  Python script and a base R script that rebuild it, downloading the data
-  from the source where the scripts can (ABS, RBA, ECB, BIS, IMF, Eurostat,
-  World Bank, Our World in Data, WHO, UN SDG, DBnomics, FRED with your own
-  key and others). Export says, for each source, whether its data travels
-  with the code, is downloaded by the script, or neither.
-- **Chart these series** opens Chart Studio with the line chart drawn.
+### Run for each outcome
 
-### Time series
+- Methods with one outcome variable (212 of the 531) can be run for several
+  outcomes in one step from Analyse. The results appear as one group in
+  Results, with a compact table across outcomes and a sentence noting that
+  the p-values are not adjusted for the number of outcomes.
+- Group comparisons state one direction of difference for every outcome
+  (for example "Difference: Female − Male, the same for every outcome").
+- Logistic, probit, Firth and the proportions TOST accept a yes/no outcome
+  and say which value is modelled.
 
-- Quarterly, half-yearly and yearly dates count as regular periods, so ARIMA
-  on quarterly data no longer reports the data as irregularly spaced.
-  Forecast evaluation, ARFIMA and decomposition accept these dates.
-- Decomposition takes its seasonal period from the data's calendar when you
-  leave it blank (12 for monthly, 4 for quarterly, 2 for half-yearly, 52 for
-  weekly) and says which it used. Yearly data is refused for a seasonal split
-  with a sentence that says why.
-- Warnings from a model's estimation read as a sentence ("The ARIMA
-  estimation reported: …").
+### Several columns at once
 
-### Results and naming
+- 28 Data Manager transformations that work on one column can now
+  be applied to several columns in one step; the summary lists the columns
+  in the order they will be changed.
 
-- **One header for every result** (title, Add to Findings and a menu), with
-  quieter tables, data tables moved into the menu, a source note under each
-  table and figure, and a mark on results made with older data, with
-  **Re-run**.
-- **Names.** A variable's label is shown exactly as written in the dataset
-  and wins over its column name; a name you type for a chart layer wins over
-  both. Variables without a label are shown with a readable form of their
-  name. Matrix tables, heat maps and fit equations use the labels.
+### Maps by variable
 
-### Data
+- Map Studio small multiples can be split by **Variables** (2 to 16 numeric
+  columns, one map each) as well as by a category. The colour scale is
+  either shared, with one key, or per map, and a line says which.
+- Point maps in small multiples draw each place from that panel's own rows,
+  and the key counts what is drawn ("6,000 rows drawn as 948 places; rows
+  close together share one symbol").
+- Base maps: seven street styles that can be edited (colours, labels,
+  roads), opacity, grey, brightness and contrast for satellite and other
+  picture base maps, and street maps exported to SVG and PDF as vectors.
+- Exports at an exact size in millimetres (with common journal widths), and
+  PDFs of maps on an online base keep their text as text.
+- **Place names in your data.** Map Studio recognises countries, states,
+  counties and cities in a column, shows what it matched, and lets you fix
+  the rest with a search. Fixes are saved with the project.
+- World maps have a **Flat | Globe** choice; new maps start flat.
 
-- Rows can be excluded, tagged and given a note from the Data Manager and
-  from Results figures. This is recorded and can be undone, and earlier
-  results are marked.
-- **Tidy this for me** makes a messy file usable in one undoable step; wide
-  layouts, numbered columns (score1, score2, …), missing-value codes such as
-  9, 99 and 999, and repeated rows are offered as one-click changes. A sheet
-  that holds several tables can be split into one dataset per table, and
-  several files of the same kind can be stacked.
-- The public data browser states each frequency's rows and span, chooses the
-  longest history by default, and **Add to project** waits for the preview of
-  the exact selection.
-- The Windows app can connect to databases through an installed ODBC driver.
+### Large data
 
-### Across the app
+- Charts with more than 4,000 marks draw the marks as one picture inside
+  the figure, so a 20,000-row scatter with three variables no longer freezes
+  the app. Exports carry the same picture, and say so.
+- Dot plots of large samples group nearby values (the note under the figure
+  says how many values each dot stands for); samples of up to 300 values keep
+  every dot. Opening a Results group of large t-tests no longer pauses.
+- **Plot every point** draws datasets of up to 100,000 rows; the note under a
+  sampled chart says why it was sampled.
+- A newer chart request now stops the one it replaces, so changing a slow
+  chart no longer waits for the old one.
 
-- **Home** is a start page: Continue lists the dataset in use and the
-  project's recent results, unfinished setups, charts, maps and graphs.
-- **One Study screen** with Overview, Analysis plan and Multiple testing
-  tabs replaces Project setup and Study overview.
-- **Sidebar** shortened from about 46 rows to about 20: the method categories
-  fold under one entry, and Qualitative is one entry until a qualitative
-  project is open.
-- **One look throughout:** one top bar, one page header, one set of buttons
-  and lists, nothing cut off at iPad sizes. Method setup shares one variable
-  list with search and a type filter.
-- **Power and sample-size calculators** run without a dataset; their results
-  open in Results and can be saved.
-- **Fixed:** the Public data list of sources could fail to load the first
-  time it was opened (two requests arriving together at start-up). It now
-  loads the first time.
+### Project files
 
-### Fixes from tester feedback on 10 December
+- Project files are much smaller and save and open faster. Results no longer
+  carry several copies of their row lists and model data. For example, a
+  50,000-row dataset with 60 results saved to about 4.4 MB in 13.5 seconds;
+  a project of 8 datasets and 60 results that the iPad could not save in
+  Beta 0.2.4 now saves.
+- A project whose results include a chart equation now saves.
 
-- **Results.** Each table and figure has its actions on a quiet row above
-  it; the caption and the date sit on their own lines; standard errors print
-  on their own line under the estimate. A fitted model has a visible **Save
-  model** button, and the Models page lists fitted models with Save model
-  beside each.
-- **Results survive a reload.** Saved runs are now kept in the app's
-  database instead of a small, size-limited store, which also made method
-  setup fast again (it had slowed down as results piled up) and removed a
-  storage error when saving charts. Results from Beta 0.2.3 are carried over
-  when you first open 0.2.4.
-- **Copy as image** gives the figure itself with a small margin, not the
-  width of the page.
-- **Reports.** Word, PDF and HTML reports print figure text at a readable
-  size, and report files are named after the result's title.
-- **Coefficient plots** from Results show the figure only by default; the
-  estimate columns can be switched on.
-- **One reporting style.** The APA and Econometrics switch is gone; number
-  choices (decimals, significance stars, leading zero, standard errors in
-  parentheses, thousands separators) are under **Settings › Numbers and
-  tables**, and can be set per table. Projects that used the old styles open
-  as before.
-- **Chart Studio.** The Checks tab is gone; the Annotate list is not cut off
-  on iPad; a failed save is said once beside Save, with **Try again**.
-- **Map Studio.** Many more base maps (33, of which 4 work offline), sharp at
-  every zoom, with switchable roads, borders and place names drawn over the
-  map; place names are drawn above the data; the credit line is readable over
-  satellite imagery; the locator inset works on US maps; every Size and Insets
-  control changes the map. Annotate offers circles, polygons, freehand lines
-  and curved arrows.
-- **Methods.** Catalogue rows end with a clear open arrow. Setup defaults
-  follow the chosen variables, and problems are explained in plain words
-  before you press Run.
-- **Sidebar** follows the order of research work: data, then analysis, then
-  figures and write-up, with the Project log at the end.
-- **Data Manager.** Plain wording in Outliers and History; a hand edit shows
-  a mark and an Undo; Joins, Likert scale and Workflow templates are under
-  More tools. **Shape data** now flags duplicate rows, impossible values,
-  inconsistent spellings and mixed date formats. A condition builder filters
-  rows, and text-cleaning steps (tidy spaces, change case, find and replace)
-  were added.
-- **Public data.** No row caps: large requests are fetched in parts, up to
-  the limit of the device. Every selection ends in Import with a size
-  estimate; region codes arrive on every row; UN Comtrade, WITS, Eurostat,
-  OECD and the Philippine Statistics Authority fetch the full span; an empty
-  result is explained instead of creating an empty dataset; when a choice has
-  no data (for example a national total at small-area level) the app says so
-  and offers a way forward. **16 more keyless sources** from Europe, Asia,
-  Oceania and the Americas, with a Where list to find sources by region.
-  Sources whose terms do not allow the data to be reused are refused with a
-  sentence saying why.
-- **Frequencies and crosstabs** list equal counts in value order and show
-  value labels.
-- **Code export.** The Python script repeats the new text-cleaning steps and
-  Remove duplicates, and stops with a plain sentence naming any step it
-  cannot repeat yet.
+### Public data
+
+- **Panes that can be hidden and resized.** Each side pane (Sources,
+  Datasets) has a header row with its name and a **Hide** button. A hidden
+  pane becomes a narrow strip with its name written on it; tap it to bring
+  the pane back at its last width. Drag the line between panes, with a
+  finger or the pointer, to change their widths; the widths are remembered.
+  The same Hide control is now used for side panes across the app.
+- **My sources:** you can add your own data source by its web address,
+  check it, map its columns, preview it and save it.
+- Import and preview carry on when the iPad is rotated or the window is
+  resized.
+- **"Last N years" now ends at the To date shown.** Before, some sources
+  (for example IMF World Economic Outlook and DBnomics) ran the period on
+  into future years; **All** and **Refresh** still run to the latest period.
+- **Five sources are no longer offered:** Yahoo Finance, Alpha Vantage,
+  Open-Meteo, FAOSTAT bulk downloads and the WHO Global Health Observatory,
+  because their terms do not allow use in a commercial product. Data you
+  imported from them stays in your projects; refreshing it says the source
+  is not available in this version.
+
+### Methods
+
+- Logistic, probit, Poisson and negative binomial regression: robust and
+  clustered standard errors, case weights, and an exposure for count models;
+  these export as R, Python and Stata code.
+- Clustered standard errors for difference-in-differences and IV/2SLS.
+- One-way ANOVA: Welch's F, and Tukey, Games-Howell or pairwise t
+  comparisons with Bonferroni or Holm. Repeated-measures ANOVA takes a
+  between-subjects factor (mixed ANOVA).
+- Exploratory factor analysis: oblimin and promax rotations, with pattern
+  and structure matrices and factor correlations.
+- Crosstabs: row, column and total percentages, expected counts and adjusted
+  residuals under each count. Descriptive statistics: a choice of
+  statistics, including trimmed means, geometric means and the mode.
+- Findings for many models now say what was fitted on how many rows and give
+  the main estimates with intervals.
+- **Updating Findings.** After you change an option and run again, the
+  update applies to the whole result, offers any tables the newer run adds,
+  and marks parts the newer run no longer has.
+- A one-way ANOVA run with Welch chosen now states Welch's F and its p in
+  its sentences and summary (the tables were already right).
+- The Results list names every term of a model, including categorical
+  predictors and interactions.
+
+### Changes to reported results
+
+- **p-values print in one style:** 0.254, < 0.001 and > 0.999 (before:
+  0.2538 and < .0001). The full value is kept for copying.
+- Options that must be whole numbers (for example the number of components
+  in PCA, or N per group in a power calculation) refuse a fraction with a
+  sentence naming the option, instead of rounding it silently.
+- Regression, factorial ANOVA and ARIMA refuse an outcome or series that has
+  the same value in every row, instead of printing meaningless statistics.
+  Logistic regression refuses predictors whose scales differ too much to fit
+  reliably, and ARIMA refuses a fit that does not converge to finite values.
+- Correlations with a constant variable are left blank with a note.
+  Crosstabs treat blank labels as missing. Kaplan–Meier shows survival at
+  the horizon you set. Reliability with very few complete rows warns, and
+  omega is not reported. Network analysis treats blank identifiers as
+  missing.
+- On import, blank cells in text columns are missing values.
+
+### Qualitative workspace
+
+- Rebuilt as its own section: start a study (or open a sample study),
+  Sources (several files at once, survey answers from a spreadsheet or the
+  open dataset, text preparation), Coding (margin stripes, keyboard coding,
+  code by search, find in source, split view, margin notes), Codebook (tree,
+  table and theme board), Cases, Memos, Queries (text search, word
+  frequency, coding queries with case conditions, co-occurrence), Matrices
+  (including a framework matrix), Team (coders and agreement), Rigor and
+  Report.
+- Studies are saved automatically two seconds after each change. A study
+  exports to Word, Excel, CSV and HTML, and as a REFI-QDA project (.qdpx)
+  for other qualitative software.
+
+### Faults fixed
+
+- **iPad freezes.** Adding a Points layer to a dated line chart froze the
+  app. The top bar could freeze the app, or lay it out at the wrong width,
+  after a rotation, a window resize or a tap near its More button. The
+  engine's start-up could time out after the app had been in the
+  background. Treemap and sunburst charts could crash when resized.
+- **Charts.** Dated charts put each year's or quarter's value under the
+  right label. Long titles and notes wrap inside the figure on screen and in
+  exports, and an export has the size its dialog states. Rotating the iPad
+  lays out Chart Studio and Graph Studio once instead of several times.
+- **Maps.** A shared key over small multiples counts every map's places and
+  covers every value drawn. Rotating or resizing no longer adds an Undo step
+  or an autosave to an unchanged map. Moving a slider is one Undo step.
+- **Results and Findings.** Opening a group of results or a Findings page no
+  longer pauses on large samples. Rank tests show group means with their
+  intervals, labelled as such.
+- **Data.** Repeated names get "(2)", "(3)"; a date format suggestion offers
+  "DD Month YYYY".
+- **Saving.** Large projects that the iPad refused at its size limit now
+  save; the size is checked before the file is written.
+- **Late fixes from testing.** A Points layer on a line chart froze the
+  page. A smoother on a 20,000-row scatter froze the page, and the 20,000-row
+  scatter in Panels paused. Equations on large scatter panels were fitted
+  to the 2,000 points drawn instead of all rows. In Panels, a layer drew
+  every variable in every panel. A combined yearly series was drawn under
+  the next year's label. Monthly data from CSV or Excel was read as
+  irregular in Side by side by date. State maps of Germany and Japan froze
+  on every draw. After "Update all", results could appear under the wrong
+  outcome's heading. All of these are fixed.
+- Less empty space under the recovery notice. Opening an SPSS file on the
+  iPad now says plainly that this is not supported there.
 
 ### Known limits in this beta
 
@@ -484,58 +505,110 @@ quarterly, half-yearly and yearly dates correctly.
   label: each has passed its own checks, but none has been through the full
   independent review a final release needs. Review important results
   independently and keep backups of your work.
+- **Project format 5:** files saved by Beta 0.2.5 do not open in Beta 0.2.4
+  or earlier.
 - **Languages.** The interface can be switched between 22 languages, but
-  about 7,400 interface strings are not yet translated and show in English,
-  and every result sentence, table label and method name from the analysis
+  many interface strings are not yet translated and show in English, and
+  every result sentence, table label and method name from the analysis
   engine is in English in every language.
-- **The Windows installers were built by the automated build and not
-  install-tested** on a Windows computer for this release. Their checksums
-  were checked against the build.
-- **The Mac app was smoke-tested by script, not clicked through.** Its
-  signature, its start-up, its built-in engine and the method list were
-  checked; the same interface was clicked through in a web browser.
+- **The Windows installers** were built and their checksums checked against
+  the build, but they were not install-tested on a Windows computer for
+  this release.
+- **The Mac app** was smoke-tested by script only. Neither the Mac app nor
+  the Windows installers were clicked through by hand after packaging.
+- **Testing.** Six independent walks were made on the iPad's own engine in
+  tablet mode at two window sizes over 11 and 12 December. One walk compared
+  about 330 numbers shown on screen from 20 methods, and 156 numbers in each
+  of the Word, PDF and HTML exports, with independent computation and found
+  no mismatch. The Public data panes and the place-name features were not
+  walked on a physical device.
+- **Charts.** Line and area chart fits above 2,000 points use the drawn
+  sample (the screen says so). Some layers are not drawn on panels; each
+  says so. The Smoother layer has no span control, and in panels its curves
+  take the variable's colour. Legend entries can be renamed in the Legend
+  tab but not yet by tapping the figure, and edits to a figure are not yet
+  listed in the Project log.
+- **Combine** has no half-yearly frequency and does not line up quarters
+  with different quarter ends.
+- **Maps.** UK regions are not bundled, and Gibraltar has no shape. The
+  first tap on Globe can pause for under a second. After you fix the last
+  place name, the Data tab can still show the old count until it is
+  reopened.
+- **Methods.** The mixed model needs at least one numeric predictor. Factor
+  analysis extracts two factors by default. The ARIMA forecast is labelled
+  by step, not by date. Results made before September 2026 get no update
+  offers.
+- **Graph Studio.** The default-size export of a large network is hard to
+  read; export it at a larger size.
+- **SPSS files** open on the Mac and Windows but not on the iPad.
+- Once, during testing under heavy load, the Qualitative coding page closed
+  and unsaved work was lost. This was not reproduced.
+- There is no in-app updater yet; it is planned for the next beta.
+- **My sources** (your own data sources) and the editable street base maps
+  are new and have passed automated tests only.
 - **Native Save dialogs and the iPad Files picker** were not exercised.
-- **A very large public data import** (about 900,000 rows) blocks the app for
-  about two minutes while it imports.
-- **Copy as table** puts an apostrophe before negative numbers in some model
-  statistics, so a spreadsheet reads them as text.
-- **Upgrading keeps your results:** this was tested with a full Beta 0.2.3
-  profile in an automated test, not on a real installed copy. Keep a copy of
-  your project files before upgrading.
-- **Coefficient plots** in Results leave some empty space at the right.
-- **Not tried with live data in the app:** an update that brings a new
-  period into a combined dataset, the stale marks it sets, **Re-run all**, and
-  opening an earlier version. These passed automated tests.
-- **Sources that need a key** have not been tested with real keys. FRED
-  without a key, IMF DataMapper and a few others still refuse requests; the
-  app says so plainly.
+- **PDF and EPS exports with non-Latin text** (for example Arabic, Chinese)
+  draw the figure as one 300 dpi picture instead of vector text.
+- **Map Studio** takes about a quarter of a second per step to redraw while
+  the window is being resized.
+- **Sources that need a key** have not been tested with real keys.
 - **Database connections** have passed automated tests but have not been
   tried against a range of real servers; ODBC on Windows has not been tried
   with a real driver.
 
+### Methods under review
+
+An internal specialist audit of the statistical methods began on 12
+December. Most numbers checked so far agree with independent computation.
+The outputs below were reported as wrong or unreliable. They are not yet
+fixed or independently re-checked, so please do not rely on them in this
+build:
+
+1. Panel diagnostics: the serial-correlation test.
+2. Event-study difference-in-differences: the pre-trend test, the breakdown
+   table and the "overall" effect when the Callaway–Sant'Anna estimator is
+   chosen.
+3. Switching difference-in-differences: it gives a plain two-way
+   fixed-effects estimate.
+4. Wild cluster bootstrap p-values when there are few clusters.
+5. Regression discontinuity: the bandwidth and the default (conventional)
+   inference.
+6. Standard errors in two-way and high-dimensional fixed-effects panel
+   models when the fixed effects are nested in the clusters (they are too
+   large).
+7. The small-sample standard-error options in GEE.
+8. Repeated-measures ANOVA: the value labelled "generalized eta-squared" is
+   partial eta-squared.
+9. The link test after Poisson and negative binomial regression.
+10. The confidence interval for the rank-biserial effect size in the exact
+    Mann–Whitney and exact Wilcoxon tests.
+11. Logit, probit and Poisson with fractional weights: standard errors may
+    be too small.
+12. Mixed models and Cox regression do not yet accept categorical
+    predictors as such.
+
+The audit continues across all method groups, and its results will be
+addressed in the next betas. All methods remain labelled Preview.
+
 ### Test results at the release commit
 
-- **Interface tests:** 9,587 passed, 1 failed, 3 skipped; the one failure
-  was a test still expecting old wording and was corrected afterwards.
-  Three automated walk-throughs of the browser interface still describe an
-  older layout and fail for that reason.
-- **Engine tests:** the areas changed for this release were run in full:
-  2,898 passed and 8 failed; 6 of those were export tests updated for the
-  new report layout (they now pass), and 2 are record-keeping checks that
-  failed before this release too. Public data and combined-data tests
-  (852), code export (207) and the method sweep with outliers (802) all
-  passed. The full engine suite was not re-run for this release.
-- **Interface checks:** design checks and the chart, map and graph layout
-  checks passed. A walk through the running interface at desktop and iPad
-  sizes (an analysis, Save model, reports, Chart Studio, Data Manager, a
-  2,215-row public data import, Map Studio with satellite base maps,
-  drawings and exports) passed.
-- **Packaged Mac app (by script):** the disk image's signature checks out;
-  the app starts its built-in engine in about 4 seconds; the engine answers,
-  lists all 531 methods with the same labels as the source, measures a
-  distance on the map, and lists 85 public data sources. The interface
-  type checks and the Map Studio tests (710) pass from a clean copy of the
-  release source.
+- Interface tests: 11,383 passed in 1,033 test files across 49 folders,
+  none failed. Type check: no errors.
+- Engine tests: 5,830 passed and 15 failed; all 15 are in groups that were
+  already known to fail before this build (none is new).
+- Contract, iPad start-up and language-catalogue checks passed.
+- The packaged Mac app was checked by script: it starts, its engine answers,
+  it lists all 531 methods with the same labels as the source, and it lists
+  80 public data sources.
+- These are engineering checks on a test build, not a certification of the
+  statistical results.
+
+### Trademarks
+
+SPSS is a trademark of IBM Corporation. Stata is a registered trademark of StataCorp LLC. SAS is a
+registered trademark of SAS Institute Inc. Excel is a trademark of Microsoft Corporation.
+OpenStats Studio reads files in these formats for compatibility and is not affiliated with or
+endorsed by their owners.
 
 Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
@@ -543,6 +616,7 @@ Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.4** | Chart, Map and Graph Studio rebuilt around one layout; many more Map Studio features and base maps; public data series combined into one dataset with update checks and code export |
 | **0.2.3** | Public and financial data from about 70 sources, database connections (PostgreSQL, MySQL and MariaDB, SQL Server, SQLite, DuckDB) and Shape data for messy files |
 | **0.2.2** | Windows fix: the Windows builds of 0.2.0 and 0.2.1 could not load data; same features as 0.2.1 (Map Studio, 531 methods) |
 | **0.2.1** | Published a few hours before 0.2.2 with the same features; replaced because its Windows build could not load data |
@@ -569,8 +643,8 @@ two minutes. You do not need Python, R or an administrator account.
 **1. Pick the right installer.** Open **Settings → System → About** and read
 **System type**:
 
-- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.4-Windows-x64-setup.exe`
-- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.4-Windows-ARM64-setup.exe`
+- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.5-Windows-x64-setup.exe`
+- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.5-Windows-ARM64-setup.exe`
 
 **2. Keep the download if your browser warns about it.**
 
@@ -616,7 +690,7 @@ little longer while the analysis engine loads.
 
 ### Mac (Apple Silicon: M1 or later, macOS 14 or later)
 
-**1. Download** `OpenStats-Studio-Beta-0.2.4-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+**1. Download** `OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
 GitHub, choose **Allow**.
 
 **2. Open the downloaded file** and drag **OpenStats Studio** onto the
@@ -666,20 +740,20 @@ Intel Macs and macOS 13 or earlier are not supported in this beta.
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.4-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)). If the value you get is different,
 delete the file and download it again.
 
 - **Windows**, in Command Prompt (replace the file name if you downloaded the
   ARM64 installer):
 
   ```bat
-  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.4-Windows-x64-setup.exe" SHA256
+  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.5-Windows-x64-setup.exe" SHA256
   ```
 
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.4-macOS-Apple-Silicon.dmg
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing
