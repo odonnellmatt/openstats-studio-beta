@@ -1,18 +1,67 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.9](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.9-beta.1)** for Mac, **[Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)** for Windows
+Current release: **[Beta 0.2.10](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.10-beta.1)** for Mac, **[Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)** for Windows
 · [Downloads](https://github.com/odonnellmatt/openstats-studio-beta#readme)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0, 0.2.1, 0.2.2, 0.2.3 and 0.2.4 are still listed there; use Beta 0.2.9 on a Mac and 0.2.5 on Windows unless
+recorded here. Beta 0.2.0, 0.2.1, 0.2.2, 0.2.3 and 0.2.4 are still listed there; use Beta 0.2.10 on a Mac and 0.2.5 on Windows unless
 you need to reproduce earlier output.
+
+---
+
+## Beta 0.2.10 (Mac) — 1 January 2027
+
+This release holds the Mac version. The Windows version stays at [Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1). If you have Beta 0.2.9, please update: 0.2.10 corrects the calculations listed below.
+
+### New since Beta 0.2.9
+
+- **38 more methods, 569 in all.** Among them: 2 × 2 tables with odds and risk ratios, tests from summary numbers, intraclass correlation, crossover trials, nested ANOVA, diagnostic counts, serial measurements, uncertainty propagation, chi-square power and kriging.
+- **Descriptive tables and frequencies.** Counts, percentages and running totals, chosen in the set-up or changed in the result.
+- **Next steps.** Results suggest a suitable follow-up where good advice exists.
+- **Figures** for most methods, drawn in one shared style.
+- **Maps.** Live sources that keep up to date, and charts for geology and mining.
+- **Handbook** as one PDF.
+
+### Corrected since Beta 0.2.9
+
+A project saved with an older beta marks the results that a correction affects.
+
+- One-way ANOVA: Bonferroni and Holm comparisons used the wrong error term.
+- Paired Wilcoxon: the estimate when some differences are zero.
+- Effect sizes: one interval was shown for three different sizes.
+- Process capability: intervals were too narrow.
+- Diagnostic accuracy: intervals when a cell is empty, and the interval of Youden's J.
+- Marginal effects and joint tests after least squares used the normal instead of the t and F distributions.
+- Hadri panel test, GEE with few groups, panel regression with clustered errors, robust regression with a constant first predictor, and the density check of regression discontinuity.
+- Response optimiser: the stored best setting.
+- Crosstab follow-ups above 2 × 2, and the Cronbach follow-up.
+- Risk ratio when a group has 0 % or 100 %.
+- Columns with certain names, such as x, y or Residual, made some methods fail.
+- Undo after a project was saved and opened again lost saved prediction columns.
+
+### Please note
+
+- This is a beta. Every method is marked Preview; check important results with a second program.
+- This beta stops working on 1 July 2027. Your project files stay yours and open in a newer beta.
+- The app is not signed by Apple. The [install steps](https://github.com/odonnellmatt/openstats-studio-beta#install) show how to approve it.
+- It was tested by program and started from the finished file. Nobody has clicked through this exact build by hand.
+
+### Known limits
+
+- A project from 0.2.9: single older steps in a table cannot be undone one by one after opening; "undo all" works.
+- A predictor called exactly "const" has to be renamed before follow-up tests.
+- Robust linear regression uses 80 bootstrap samples unless you raise it.
+- Process capability for fitted lognormal or Weibull data: the interval is still somewhat too narrow.
+- Text columns with only ambiguous dates are read month first, with a warning.
+- Exported scripts draw no figures.
+- Population life table and randomisation list have no stored independent check yet.
 
 ---
 
 ## Beta 0.2.9 (Mac) — 1 January 2027
 
-This release holds the Mac version. The Windows version stays at [Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1). Beta 0.2.10 follows shortly and corrects the calculations listed at the end, so wait for it if you use one of them.
+This release holds the Mac version. The Windows version stays at [Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1). Beta 0.2.10 corrects the calculations listed at the end.
 
 ### New since Beta 0.2.5
 
