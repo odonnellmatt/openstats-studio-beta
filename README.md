@@ -8,11 +8,11 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.5
+## Download Beta 0.2.9 (Mac) and 0.2.5 (Windows)
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg)** · 344.4 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.9-beta.1/OpenStats-Studio-Beta-0.2.9-macOS-Apple-Silicon.dmg)** · 356.4 MiB · Beta 0.2.9 |
 | **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-Windows-x64-setup.exe)** · 209.8 MiB |
 | **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.5-beta.1/OpenStats-Studio-Beta-0.2.5-Windows-ARM64-setup.exe)** · 208.9 MiB |
 
@@ -27,7 +27,8 @@ Not sure which Windows build? **Settings → System → About → System type.**
      URL 404s while every release here is a prerelease. Update the tag in
      these three links when publishing a new beta. -->
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)
+[Release notes of 0.2.9 for Mac](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.9-beta.1)
+ · [Release notes of 0.2.5 for Windows](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -275,6 +276,8 @@ review important specifications and results yourself.
 ---
 
 ## What's new in Beta 0.2.5
+
+The Mac version is newer than this section: what changed in 0.2.9 is in the **[version history](RELEASE_NOTES.md)**.
 
 Released 12 December 2026. This section lists what changed since Beta 0.2.4; the section above describes the whole program.
 
@@ -690,7 +693,7 @@ little longer while the analysis engine loads.
 
 ### Mac (Apple Silicon: M1 or later, macOS 14 or later)
 
-**1. Download** `OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+**1. Download** `OpenStats-Studio-Beta-0.2.9-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
 GitHub, choose **Allow**.
 
 **2. Open the downloaded file** and drag **OpenStats Studio** onto the
@@ -740,7 +743,7 @@ Intel Macs and macOS 13 or earlier are not supported in this beta.
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.9-beta.1)). If the value you get is different,
 delete the file and download it again.
 
 - **Windows**, in Command Prompt (replace the file name if you downloaded the
@@ -753,7 +756,7 @@ delete the file and download it again.
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.5-macOS-Apple-Silicon.dmg
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.9-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing

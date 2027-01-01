@@ -1,12 +1,50 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)**
-· [Downloads](README.md#download-beta-025)
+Current release: **[Beta 0.2.9](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.9-beta.1)** for Mac, **[Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)** for Windows
+· [Downloads](https://github.com/odonnellmatt/openstats-studio-beta#readme)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0, 0.2.1, 0.2.2, 0.2.3 and 0.2.4 are still listed there; use Beta 0.2.5 unless
+recorded here. Beta 0.2.0, 0.2.1, 0.2.2, 0.2.3 and 0.2.4 are still listed there; use Beta 0.2.9 on a Mac and 0.2.5 on Windows unless
 you need to reproduce earlier output.
+
+---
+
+## Beta 0.2.9 (Mac) — 1 January 2027
+
+This release holds the Mac version. The Windows version stays at [Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1). Beta 0.2.10 follows shortly and corrects the calculations listed at the end, so wait for it if you use one of them.
+
+### New since Beta 0.2.5
+
+- **One calm look.** Every screen uses the same rows, buttons and menus, and you choose which places stand at the top of the page.
+- **Studios.** Chart, Map and Graph Studio start with an empty page and one list of tools on the left. Every part of a map can be moved over the map, and exports use the same page as the screen.
+- **Animation.** Charts, graphs and maps can play over time, with stops, notes, moving or still icons and flights over a 3D map. They export as video.
+- **Code.** Every result can be exported as a simple Python or R script.
+- **Decimals.** 0 to 12 places, for one column, one table or the whole app.
+- **Places.** Borders and area codes have their own page under Import data.
+- **Search and Help me choose** understand everyday words better.
+- **Exports.** Word export works again; PowerPoint export was removed.
+- **Calculations.** Many methods were checked against R and published values and corrected. A project saved with an older beta marks the results that a correction affects.
+
+### Please note
+
+- This is a beta. Every method is marked Preview; check important results with a second program.
+- This beta stops working on 1 July 2027. Your project files stay yours and open in the newer beta.
+- The app is not signed by Apple. The [install steps](https://github.com/odonnellmatt/openstats-studio-beta#install) show how to approve it.
+- It was tested by program and started from the finished file. Nobody has clicked through this exact build by hand.
+
+### Known faults in 0.2.9, corrected in 0.2.10
+
+- One-way ANOVA: Bonferroni and Holm comparisons use the wrong error term.
+- Paired Wilcoxon: the estimate when some differences are zero.
+- Effect sizes: one interval is shown for three different sizes.
+- Process capability: intervals are too narrow.
+- Diagnostic accuracy: intervals when a cell is empty, and the interval of Youden's J.
+- Marginal effects and joint tests after least squares use the normal instead of the t and F distributions.
+- Hadri panel test, GEE with few groups, panel regression with clustered errors, robust regression with a constant first predictor, and the density check of regression discontinuity.
+- Crosstab follow-ups above 2 × 2, and the Cronbach follow-up.
+- Risk ratio stops when a group has 0 % or 100 %.
+- Undo after a project was saved and opened again can lose saved prediction columns.
 
 ---
 
