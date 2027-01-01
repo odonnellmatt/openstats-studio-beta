@@ -1,12 +1,63 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.10](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.10-beta.1)** for Mac, **[Beta 0.2.5](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.5-beta.1)** for Windows
-· [Downloads](https://github.com/odonnellmatt/openstats-studio-beta#readme)
+Current release: **[Beta 0.2.11](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.11-beta.1)**
+· [Downloads](README.md#download-beta-0211)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0, 0.2.1, 0.2.2, 0.2.3 and 0.2.4 are still listed there; use Beta 0.2.10 on a Mac and 0.2.5 on Windows unless
+recorded here. Beta 0.2.0 to 0.2.10 are still listed there; use Beta 0.2.11 unless
 you need to reproduce earlier output.
+
+---
+
+## Beta 0.2.11 — 2 January 2027
+
+Mac and both Windows versions are at 0.2.11 again. Please update from any older beta: 0.2.11 corrects the calculations listed below.
+
+If you come from 0.2.5 on Windows, this is a big step: the [version history](RELEASE_NOTES.md) also lists what 0.2.9 and 0.2.10 brought and corrected. Keep a copy of your project files before you update.
+
+### New since Beta 0.2.10
+
+- **Change and re-run.** Every result has a button that opens its settings as they were. Change one, run it, and the new result says what changed. In a report, "Update all" brings the heading, tables, predictions, figures and text up to date; your own words stay.
+- **Sample size planning** for exact tests gives the first size that reaches the target and the size from which the power stays above it.
+- **A forecast for every person** in models over time, with its interval.
+- **Blanks inside a time series** are named with their row and date, or handled as the method allows. They are no longer skipped.
+
+### Corrected since Beta 0.2.10
+
+A project saved with an older beta marks the results that a correction affects. Most of these faults came to light in an independent check of the methods against R and other reference programs.
+
+- **Time series:** blanks inside a series were skipped and the values around them treated as neighbours (VAR, GARCH, unit root tests, wavelets, autocorrelation and others). TBATS, exponential smoothing and some ARIMA models could stop before the best fit. Series with very large values lost digits in Granger causality, threshold models, unit root and cointegration tests. Seasonal adjustment left calendar and holiday effects in the adjusted series.
+- **Regression discontinuity and kink:** the automatic bandwidths were not the ones they were named after.
+- **Outliers:** the robust search could stop before it had found the tightest half of the data.
+- **Q methodology:** weights, rotation and flagging of sorts.
+- **Bayesian:** priors of linear regression, means and event rates depended on the unit of the data.
+- **Instrumental variables and dynamic panels** with few clusters: intervals were too narrow.
+- **Text:** contractions such as "didn't" were cut in two, phrases in dictionaries never matched, and sentiment scores missed some strengthening and softening words.
+- **Networks:** density, eigenvector centrality and PageRank.
+- **Surveys:** replicate weights are measured around the mean of the replicates unless you choose otherwise, as in R; bootstrap replicate weights, marginal effects with imputed data, and total columns of weighted tables.
+- **Planning:** Cohen's kappa and Fisher's exact test; some sizes were one person too high; single points of some power curves.
+- **Quality:** linearity studies follow CLSI EP06-A; run rules marked too many points; sigma from moving ranges was 0.03 % too high and reached over blank rows.
+- **Mixed logit:** elasticities of attributes with negative values.
+- **Intervals** from 80 to 499 random draws use 1,000 by default.
+
+### Please note
+
+- This is a beta. Every method is marked Preview; check important results with a second program.
+- This beta stops working on 1 July 2027. Your project files stay yours and open in a newer beta.
+- The app is not signed by Apple or Microsoft. The [install steps](https://github.com/odonnellmatt/openstats-studio-beta#install) show how to approve it.
+- It was tested by program. The Mac version was started from the finished file. The Windows versions were built by program and have not been opened by hand.
+
+### Known limits
+
+- TBATS can have several nearly equally good fits. The result says when its search may have stopped before the best one.
+- Models over time and test scoring models can show a table with only a technical remark when the data leave nothing to estimate, for example when everyone gave the same answers.
+- Series in the thousands of millions that move only by units can still lose digits, or be refused, in VAR, VECM, ARDL, panel VAR and threshold models. Subtract a round number first.
+- An odds ratio for a very small unit, such as one dollar of income, can show as 1.000. Use a larger unit, such as thousands.
+- A predictor called exactly "const" has to be renamed before follow-up tests.
+- Process capability for fitted lognormal or Weibull data: the interval is still somewhat too narrow.
+- Text columns with only ambiguous dates are read month first, with a warning.
+- Exported scripts draw no figures.
 
 ---
 
