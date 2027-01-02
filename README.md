@@ -8,13 +8,13 @@ Built for researchers, students, analysts and educators.
 
 ---
 
-## Download Beta 0.2.11
+## Download Beta 0.2.12
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-macOS-Apple-Silicon.dmg)** · 372.4 MiB |
-| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-Windows-x64-setup.exe)** · 236.6 MiB |
-| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-Windows-ARM64-setup.exe)** · 235.6 MiB |
+| **macOS** | macOS 14+ · Apple Silicon | **[⬇ Download DMG](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-macOS-Apple-Silicon.dmg)** · 372.0 MiB |
+| **Windows** | Windows 10/11 · x64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-Windows-x64-setup.exe)** · 236.7 MiB |
+| **Windows on ARM** | Windows 11 · ARM64 | **[⬇ Download installer](https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-Windows-ARM64-setup.exe)** · 235.6 MiB |
 
 New here? Read **[what OpenStats Studio does](#what-openstats-studio-does)**, then follow the
 **[install steps](#install)**. Windows and macOS both ask you to approve the app the first time
@@ -22,7 +22,7 @@ because the beta is not code-signed; the steps show exactly what to click.
 
 Not sure which Windows build? **Settings → System → About → System type.**
 
-[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.11-beta.1)
+[Release notes and checksums](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.12-beta.1)
  · [All releases](https://github.com/odonnellmatt/openstats-studio-beta/releases)
  · [Version history](RELEASE_NOTES.md)
 
@@ -280,54 +280,47 @@ review important specifications and results yourself.
 
 ---
 
-## What's new in Beta 0.2.11
+## What's new in Beta 0.2.12
 
-Released 2 January 2027. This section lists what changed since Beta 0.2.10; the section above describes the whole program.
+Released 2 January 2027. This section lists what changed since Beta 0.2.11; the section above describes the whole program.
 
-Mac and both Windows versions are at 0.2.11 again. Please update from any older beta: 0.2.11 corrects the calculations listed below.
+Beta 0.2.12 is out for Mac and for both Windows versions. Please update from any older beta: it corrects the calculations listed below.
 
-If you come from 0.2.5 on Windows, this is a big step: the [version history](RELEASE_NOTES.md) also lists what 0.2.9 and 0.2.10 brought and corrected. Keep a copy of your project files before you update.
+If you come from 0.2.5 on Windows, this is a big step: the [version history](RELEASE_NOTES.md) also lists what 0.2.9, 0.2.10 and 0.2.11 brought and corrected. Keep a copy of your project files before you update.
 
-### New since Beta 0.2.10
+### New since Beta 0.2.11
 
-- **Change and re-run.** Every result has a button that opens its settings as they were. Change one, run it, and the new result says what changed. In a report, "Update all" brings the heading, tables, predictions, figures and text up to date; your own words stay.
-- **Sample size planning** for exact tests gives the first size that reaches the target and the size from which the power stays above it.
-- **A forecast for every person** in models over time, with its interval.
-- **Blanks inside a time series** are named with their row and date, or handled as the method allows. They are no longer skipped.
+- **Map of the change between two periods.** In Map Studio choose "Change between two periods", then the two periods, and see the difference or the percentage for every place. No change is always a class break, and places without both values say why.
+- **Nothing to install on a new Mac.** The app could ask for Apple's developer tools ("git") the first time. It no longer does; everything it needs is inside.
+- **Figures** for seven more methods, among them mixture models and hidden Markov models.
+- **Clear words when the data leave nothing to estimate**, for example when everyone gave the same answers or the predictors give the outcome exactly.
+- **Ratios near 1** are shown with as many digits as they need: an odds ratio for one dollar of income reads 1.0000005, no longer 1.000.
+- A predictor may now be called "const".
 
-### Corrected since Beta 0.2.10
+### Corrected since Beta 0.2.11
 
-A project saved with an older beta marks the results that a correction affects. Most of these faults came to light in an independent check of the methods against R and other reference programs.
+A project saved with an older beta marks the results that a correction affects.
 
-- **Time series:** blanks inside a series were skipped and the values around them treated as neighbours (VAR, GARCH, unit root tests, wavelets, autocorrelation and others). TBATS, exponential smoothing and some ARIMA models could stop before the best fit. Series with very large values lost digits in Granger causality, threshold models, unit root and cointegration tests. Seasonal adjustment left calendar and holiday effects in the adjusted series.
-- **Regression discontinuity and kink:** the automatic bandwidths were not the ones they were named after.
-- **Outliers:** the robust search could stop before it had found the tightest half of the data.
-- **Q methodology:** weights, rotation and flagging of sorts.
-- **Bayesian:** priors of linear regression, means and event rates depended on the unit of the data.
-- **Instrumental variables and dynamic panels** with few clusters: intervals were too narrow.
-- **Text:** contractions such as "didn't" were cut in two, phrases in dictionaries never matched, and sentiment scores missed some strengthening and softening words.
-- **Networks:** density, eigenvector centrality and PageRank.
-- **Surveys:** replicate weights are measured around the mean of the replicates unless you choose otherwise, as in R; bootstrap replicate weights, marginal effects with imputed data, and total columns of weighted tables.
-- **Planning:** Cohen's kappa and Fisher's exact test; some sizes were one person too high; single points of some power curves.
-- **Quality:** linearity studies follow CLSI EP06-A; run rules marked too many points; sigma from moving ranges was 0.03 % too high and reached over blank rows.
-- **Mixed logit:** elasticities of attributes with negative values.
-- **Intervals** from 80 to 499 random draws use 1,000 by default.
+- **Unit root and cointegration tests:** the p value was the one for very long series, while the critical values were those for your series, so the two could disagree. Both now come from the same distribution (ADF, Phillips-Perron, Engle-Granger, DF-GLS and the Fisher panel test). Two wrong entries in published tables that we used were replaced.
+- **Time series with very large values**, such as totals in the thousands of millions: VAR, VECM, ARDL, panel VAR, panel tests, threshold and Markov-switching models keep their digits.
+- **Quantile ARDL:** wrong numbers for values in the thousands or of a few thousandths; robust standard errors now follow the same method as Quantile regression and agree with R.
+- **Quantile regression:** with too few rows near a quantile close to 0 or 1, meaningless standard errors were shown. The method now says so.
+- **Process capability:** intervals of Pp and Ppk for lognormal, Weibull and gamma data were too narrow in small samples.
+- **Designed experiments:** the column "Standard order" follows the usual (Yates) numbering. The runs themselves do not change.
 
 ### Please note
 
 - This is a beta. Every method is marked Preview; check important results with a second program.
-- This beta stops working on 1 July 2027. Your project files stay yours and open in a newer beta.
+- This beta stops working on 2 July 2027. Your project files stay yours and open in a newer beta.
 - The app is not signed by Apple or Microsoft. The [install steps](https://github.com/odonnellmatt/openstats-studio-beta#install) show how to approve it.
 - It was tested by program. The Mac version was started from the finished file. The Windows versions were built by program and have not been opened by hand.
 
 ### Known limits
 
 - TBATS can have several nearly equally good fits. The result says when its search may have stopped before the best one.
-- Models over time and test scoring models can show a table with only a technical remark when the data leave nothing to estimate, for example when everyone gave the same answers.
-- Series in the thousands of millions that move only by units can still lose digits, or be refused, in VAR, VECM, ARDL, panel VAR and threshold models. Subtract a round number first.
-- An odds ratio for a very small unit, such as one dollar of income, can show as 1.000. Use a larger unit, such as thousands.
-- A predictor called exactly "const" has to be renamed before follow-up tests.
-- Process capability for fitted lognormal or Weibull data: the interval is still somewhat too narrow.
+- DF-GLS with many lags in a short series finds a stationary series too rarely. The result says so.
+- Process capability with fewer than 50 rows and very skewed data: the interval of Ppk can still be too narrow.
+- The change between two periods is drawn for areas and symbols, not yet for heat maps, bins, clusters, dots, flows or films.
 - Text columns with only ambiguous dates are read month first, with a warning.
 - Exported scripts draw no figures.
 
@@ -337,6 +330,10 @@ Full detail is in **[RELEASE_NOTES.md](RELEASE_NOTES.md)**.
 
 | Version | Highlights |
 | --- | --- |
+| **0.2.11** | Mac and both Windows versions. Every result opens its settings again; reports brought up to date in one step; corrected calculations in around 90 methods |
+| **0.2.10** | Mac only. 38 more methods (569 in all); descriptive tables and frequencies; suggested next steps; figures for most methods; charts for geology and mining; a handbook |
+| **0.2.9** | Mac only. Animated charts, maps and graphs; Python and R scripts for results; 0 to 12 decimal places; one page layout for screen and every export |
+| **0.2.5** | Several variables per chart; one Combine page for joining datasets; many methods for several outcomes at once; maps by variable; smaller project files |
 | **0.2.10** | Mac only. 38 more methods (569 in all); descriptive tables and frequencies; suggested next steps; figures for most methods; charts for geology and mining; a handbook |
 | **0.2.9** | Mac only. Animated charts, maps and graphs; Python and R scripts for results; 0 to 12 decimal places; one page layout for screen and every export |
 | **0.2.5** | Several variables per chart; one Combine page for joining datasets; many methods for several outcomes at once; maps by variable; smaller project files |
@@ -367,8 +364,8 @@ two minutes. You do not need Python, R or an administrator account.
 **1. Pick the right installer.** Open **Settings → System → About** and read
 **System type**:
 
-- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.11-Windows-x64-setup.exe`
-- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.11-Windows-ARM64-setup.exe`
+- "x64-based processor" (most PCs): download `OpenStats-Studio-Beta-0.2.12-Windows-x64-setup.exe`
+- "ARM-based processor" (Snapdragon and similar): download `OpenStats-Studio-Beta-0.2.12-Windows-ARM64-setup.exe`
 
 **2. Keep the download if your browser warns about it.**
 
@@ -414,7 +411,7 @@ little longer while the analysis engine loads.
 
 ### Mac (Apple Silicon: M1 or later, macOS 14 or later)
 
-**1. Download** `OpenStats-Studio-Beta-0.2.11-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
+**1. Download** `OpenStats-Studio-Beta-0.2.12-macOS-Apple-Silicon.dmg`. If Safari asks whether to allow downloads from
 GitHub, choose **Allow**.
 
 **2. Open the downloaded file** and drag **OpenStats Studio** onto the
@@ -464,20 +461,20 @@ Intel Macs and macOS 13 or earlier are not supported in this beta.
 ### Optional: check your download
 
 Each file has a published SHA-256 checksum ([SHA256SUMS.txt](SHA256SUMS.txt),
-also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.11-beta.1)). If the value you get is different,
+also on the [release page](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.12-beta.1)). If the value you get is different,
 delete the file and download it again.
 
 - **Windows**, in Command Prompt (replace the file name if you downloaded the
   ARM64 installer):
 
   ```bat
-  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.11-Windows-x64-setup.exe" SHA256
+  certutil -hashfile "%USERPROFILE%\Downloads\OpenStats-Studio-Beta-0.2.12-Windows-x64-setup.exe" SHA256
   ```
 
 - **Mac**, in Terminal:
 
   ```bash
-  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.11-macOS-Apple-Silicon.dmg
+  shasum -a 256 ~/Downloads/OpenStats-Studio-Beta-0.2.12-macOS-Apple-Silicon.dmg
   ```
 
 ### Updating and removing

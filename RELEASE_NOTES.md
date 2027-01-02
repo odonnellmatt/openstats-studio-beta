@@ -1,12 +1,56 @@
 # OpenStats Studio Beta — version history
 
-Current release: **[Beta 0.2.11](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.11-beta.1)**
-· [Downloads](README.md#download-beta-0211)
+Current release: **[Beta 0.2.12](https://github.com/odonnellmatt/openstats-studio-beta/releases/tag/v0.2.12-beta.1)**
+· [Downloads](README.md#download-beta-0212)
 · [What the program does](README.md#what-openstats-studio-does)
 
 Beta 0.1.x releases have been removed from the Releases page. Their contents are
-recorded here. Beta 0.2.0 to 0.2.10 are still listed there; use Beta 0.2.11 unless
+recorded here. Beta 0.2.0 to 0.2.11 are still listed there; use Beta 0.2.12 unless
 you need to reproduce earlier output.
+
+---
+
+## Beta 0.2.12 — 2 January 2027
+
+Beta 0.2.12 is out for Mac and for both Windows versions. Please update from any older beta: it corrects the calculations listed below.
+
+If you come from 0.2.5 on Windows, this is a big step: the [version history](RELEASE_NOTES.md) also lists what 0.2.9, 0.2.10 and 0.2.11 brought and corrected. Keep a copy of your project files before you update.
+
+### New since Beta 0.2.11
+
+- **Map of the change between two periods.** In Map Studio choose "Change between two periods", then the two periods, and see the difference or the percentage for every place. No change is always a class break, and places without both values say why.
+- **Nothing to install on a new Mac.** The app could ask for Apple's developer tools ("git") the first time. It no longer does; everything it needs is inside.
+- **Figures** for seven more methods, among them mixture models and hidden Markov models.
+- **Clear words when the data leave nothing to estimate**, for example when everyone gave the same answers or the predictors give the outcome exactly.
+- **Ratios near 1** are shown with as many digits as they need: an odds ratio for one dollar of income reads 1.0000005, no longer 1.000.
+- A predictor may now be called "const".
+
+### Corrected since Beta 0.2.11
+
+A project saved with an older beta marks the results that a correction affects.
+
+- **Unit root and cointegration tests:** the p value was the one for very long series, while the critical values were those for your series, so the two could disagree. Both now come from the same distribution (ADF, Phillips-Perron, Engle-Granger, DF-GLS and the Fisher panel test). Two wrong entries in published tables that we used were replaced.
+- **Time series with very large values**, such as totals in the thousands of millions: VAR, VECM, ARDL, panel VAR, panel tests, threshold and Markov-switching models keep their digits.
+- **Quantile ARDL:** wrong numbers for values in the thousands or of a few thousandths; robust standard errors now follow the same method as Quantile regression and agree with R.
+- **Quantile regression:** with too few rows near a quantile close to 0 or 1, meaningless standard errors were shown. The method now says so.
+- **Process capability:** intervals of Pp and Ppk for lognormal, Weibull and gamma data were too narrow in small samples.
+- **Designed experiments:** the column "Standard order" follows the usual (Yates) numbering. The runs themselves do not change.
+
+### Please note
+
+- This is a beta. Every method is marked Preview; check important results with a second program.
+- This beta stops working on 2 July 2027. Your project files stay yours and open in a newer beta.
+- The app is not signed by Apple or Microsoft. The [install steps](https://github.com/odonnellmatt/openstats-studio-beta#install) show how to approve it.
+- It was tested by program. The Mac version was started from the finished file. The Windows versions were built by program and have not been opened by hand.
+
+### Known limits
+
+- TBATS can have several nearly equally good fits. The result says when its search may have stopped before the best one.
+- DF-GLS with many lags in a short series finds a stationary series too rarely. The result says so.
+- Process capability with fewer than 50 rows and very skewed data: the interval of Ppk can still be too narrow.
+- The change between two periods is drawn for areas and symbols, not yet for heat maps, bins, clusters, dots, flows or films.
+- Text columns with only ambiguous dates are read month first, with a warning.
+- Exported scripts draw no figures.
 
 ---
 
