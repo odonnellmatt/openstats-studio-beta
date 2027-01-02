@@ -1,25 +1,26 @@
 {
-  "version": "0.2.11",
-  "notes": "OpenStats Studio Beta 0.2.11\n\nNew: every result has a button that opens its settings as they were. Change one, run it again, and the new result says what changed. Reports can be brought up to date in one step.\n\nCorrected: calculations in around 90 methods, among them time series with blanks, regression discontinuity, Bayesian priors, instrumental variables with few clusters, survey replicate weights, text analysis and network measures. Results in your saved projects that a correction affects are marked.\n\nPlease run anything important that is marked again. Keep a copy of your project files before you update.",
-  "pub_date": "2027-01-01T20:45:49Z",
+  "version": "0.2.12",
+  "notes": "OpenStats Studio Beta 0.2.12\n\nNew: a map of the change between two periods. Nothing to install on a new Mac: the app no longer asks for Apple's developer tools. Figures for seven more methods, and clear words when the data leave nothing to estimate.\n\nCorrected: p values of unit root and cointegration tests, time series with very large values, quantile ARDL, quantile regression with few rows near a quantile, intervals of process capability, and the standard order of designed experiments. Results in your saved projects that a correction affects are marked.\n\nPlease run anything important that is marked again. Keep a copy of your project files before you update.",
+  "pub_date": "2027-01-02T00:40:04Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-macOS-Apple-Silicon.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM1VlalBMMElhd0NTSkxhTEhyUXJUckJRdXR0d2xsZHl1MC9la2hNQXk5YWlnVmM0U0ZPL0NOeDJSWlZZQ1FPM2hpZzBjbnlEVVo4N2gwWXhodVh3cGdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODM2MzkxCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMS1tYWNPUy1BcHBsZS1TaWxpY29uLmFwcC50YXIuZ3oKOFFhMHBqazdxRmpRNFpVckQvcGZWOVNLRWc0RTdrdFJsNWRXNzBGWCtyV0JZWmUraTNKYXh3M1p6cXpocFFTS2VCRVVPV01KdTFmOHM0WS9zQW5OQnc9PQo=",
-      "size": 341271429
+      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-macOS-Apple-Silicon.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM1ZqVUJ0QkorZVlFWFd2Y0hlR0JGbGxEMXh0UUc1Tnpsdko0czZVRmd5VkVJamM4dmY2THVIZDRKL0pYODhrUk1aQ3lGd2czVGpvanpXWVBrR0FSYVFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODUwNDUxCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMi1tYWNPUy1BcHBsZS1TaWxpY29uLmFwcC50YXIuZ3oKeDVkL1dEZWltSXhCcituN3c3Ky8vZDFITGRkREQ4M09qbUJ6NEFYWE9DaUhkQ0JpZkhwMTIwdzZUcXk0WG52M01uL1poZk1Xc2FIZHY3bFU5T0d3Q0E9PQo=",
+      "size": 341363437
     },
     "windows-x86_64": {
-      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-Windows-x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM1kwVFhYOUROTGN6WUh4VHZVOFNlS1FMUmx0Nm9ZTm4xSllpdGZTY2pMcm1CZWVJNHkveW9mSTRyRjZlbzNNdWMyd3F2aTRLNjkwaEY2bXRzMjJ3TWdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODM2MzkxCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMS1XaW5kb3dzLXg2NC1zZXR1cC5leGUKOEplWU1vbVhXeUxldExoT29VdVRWdENTNllLczRNYlVPdnBSNFF6Ym11Z1N0aFhQQnMzTnlhNzlTS0c4ejljVmp3dUpST1ZNZ1p5aHF3V2dEYnJzQ1E9PQo=",
-      "size": 248099738
+      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-Windows-x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM1h0VmF1TkcvUGZnbEJNbDRIUXQ0U2VMT3A0ZWpFMGlOUlNrbUczOU5GTEx4UDUvMi82MUlZaHoySllUa2IrUnlUWlVaVExzZ3hIVDNUcEZzaTQraEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODUwNDUyCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMi1XaW5kb3dzLXg2NC1zZXR1cC5leGUKOGs4eGp6M2E3ZzMxU3VHbXNmNTlzMzBEK1ZjMGxTK2JmZnFaN0l6ZGsrSDRKU08vYjdyd2hzOVduOVc2ODQrWTEyWkJoVGRXeTIvajhOWDVFVTdlQUE9PQo=",
+      "size": 248162004
     },
     "windows-aarch64": {
-      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.11-beta.1/OpenStats-Studio-Beta-0.2.11-Windows-ARM64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM1Eyd0dRejZNNU5zQTdHNXZFSk15N3A2R2dUR1Q1RzBHTGlyRmxDb3VKSDFmMTgwb0FjMklERVU0OEN6L1VGQjA2S2ROQzRWQy9lM1I4NFZLVlA2dHcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODM2MzkyCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMS1XaW5kb3dzLUFSTTY0LXNldHVwLmV4ZQpXV2IzSm15enRvZEdUcFdpVjhhRnVOaW0wWUlTRkc0RktvdFVid1MyalBOenNvU3ZzdFpCdFhtL2NVcHhtNVpuSWcvVk02d3R2ZEFjT3hrNXErdThBZz09Cg==",
-      "size": 247088131
+      "url": "https://github.com/odonnellmatt/openstats-studio-beta/releases/download/v0.2.12-beta.1/OpenStats-Studio-Beta-0.2.12-Windows-ARM64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTeGN0cU9hY21rM2FNYWZjcU1Ddk82V1NEdXVWS1p2STNvcUVIYXRHczJkQWtaOU10c1g5UU02cVNuT2JXQUFGL1VtQXROZU5FaHlGM2g2bHdVVm5jVGZJZk0yaERuZ2dFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4ODUwNDUzCWZpbGU6T3BlblN0YXRzLVN0dWRpby1CZXRhLTAuMi4xMi1XaW5kb3dzLUFSTTY0LXNldHVwLmV4ZQpvTVdka2xuKzBVNExZc3hMQ1d3elAxb3hEMFN3RUxQYUE3STFSVmlSMDZ1WDUxcnNGWVpCekZkTkdQYXhybVFQNXNGaUhOWVpTclo0cWNjNWtHZHFBdz09Cg==",
+      "size": 247088193
     }
   },
   "first_newer": {
-    "0.2.11": "2027-01-01T20:45:49Z"
+    "0.2.11": "2027-01-01T20:45:49Z",
+    "0.2.12": "2027-01-02T00:40:04Z"
   }
 }
